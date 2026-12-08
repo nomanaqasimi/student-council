@@ -111,15 +111,15 @@ export const Home = () => {
                 />
                 {/* TODO: Role Preview - Hidden for now */}
 
-                {/* <div className="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-stone-100 max-w-xs">
+                <div className="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-stone-100 max-w-xs">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#1f6e58]">
                     Instant Role Preview
                   </p>
                   <p className="text-xs text-slate-600 mt-0.5 mb-2.5">
                     Explore the interactive Student, Counsellor, or Admin portal:
                   </p>
-                  <div className="flex items-center gap-1.5"> */}
-                {/* <button
+                  <div className="flex items-center gap-1.5">
+                <button
                       type="button"
                       onClick={() => {
                         demoLogin('student');
@@ -128,8 +128,8 @@ export const Home = () => {
                       className="px-2.5 py-1 rounded-full bg-[#f1f7f5] text-[#174638] text-[11px] font-bold hover:bg-[#dfede8]"
                     >
                       Student
-                    </button> */}
-                {/* <button
+                    </button>
+                <button
                       type="button"
                       onClick={() => {
                         demoLogin('counsellor');
@@ -148,9 +148,9 @@ export const Home = () => {
                       className="px-2.5 py-1 rounded-full bg-[#fdf1ec] text-[#cb4d26] text-[11px] font-bold hover:bg-[#f9e1d7]"
                     >
                       Admin
-                    </button> */}
-                {/* </div>
-                </div> */}
+                    </button>
+                </div>
+                </div>
               </div>
             </div>
           </div>
