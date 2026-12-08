@@ -1,15 +1,15 @@
 /**
  * API Client Configuration
- * Prepared for future REST API communication with the Express backend.
+ * Communicates directly with the Express + MongoDB backend.
  */
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api/v1';
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5000/api/v1';
 
 export const apiClient = async (endpoint, options = {}) => {
   const { body, headers = {}, ...customConfig } = options;
 
-  // Retrieve stored token if available
-  const token = localStorage.getItem('auth_token');
+  // Read only the active tab's JWT session token (never store registered users in localStorage)
+  const token = sessionStorage.getItem('auth_token');
 
   const config = {
     method: options.method || (body ? 'POST' : 'GET'),

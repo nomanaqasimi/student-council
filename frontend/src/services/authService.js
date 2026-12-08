@@ -2,13 +2,11 @@ import { apiClient } from './api.js';
 
 /**
  * Authentication Service
- * Modular service layer for login, registration, and session management.
- * Ready for future backend connectivity.
+ * All registration and login operations persist & verify against MongoDB via Express API.
  */
 export const authService = {
   /**
-   * Log in user with credentials
-   * @param {Object} credentials - { email, password, rememberMe }
+   * Log in user against MongoDB ('students' or 'counsellors' collection)
    */
   login: async (credentials) => {
     return apiClient('/auth/login', {
@@ -18,8 +16,7 @@ export const authService = {
   },
 
   /**
-   * Register a new user
-   * @param {Object} userData - { fullName, email, password, role }
+   * Register a new student or counsellor into MongoDB
    */
   register: async (userData) => {
     return apiClient('/auth/register', {
@@ -29,7 +26,7 @@ export const authService = {
   },
 
   /**
-   * Fetch current authenticated user profile
+   * Fetch current authenticated user from MongoDB using active JWT
    */
   getCurrentUser: async () => {
     return apiClient('/auth/me', {
@@ -38,10 +35,18 @@ export const authService = {
   },
 
   /**
-   * Clear local session tokens
+   * Fetch counsellors stored in MongoDB for directory & search
+   */
+  getCounsellors: async () => {
+    return apiClient('/auth/counsellors', {
+      method: 'GET',
+    });
+  },
+
+  /**
+   * Clear active session token
    */
   logout: () => {
-    localStorage.removeItem('auth_token');
-    localStorage.removeItem('auth_user');
+    sessionStorage.removeItem('auth_token');
   },
 };

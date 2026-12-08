@@ -163,7 +163,7 @@ export const LoginForm = () => {
       </div>
 
       {/* Quick Demo Role Switcher */}
-      <div className="pt-2 border-t border-stone-100">
+      {/* <div className="pt-2 border-t border-stone-100">
         <p className="text-[11px] font-semibold text-center text-slate-500 mb-2">
           Quick Demo Portal Access
         </p>
@@ -189,8 +189,8 @@ export const LoginForm = () => {
           >
             Admin
           </button>
-        </div>
-      </div>
+        </div> */}
+      {/* </div> */}
     </form>
   );
 };

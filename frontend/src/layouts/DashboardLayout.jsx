@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { LogOut, Home, Users, ShieldCheck } from 'lucide-react';
 import { BrandLogo } from '../components/common/BrandLogo';
+import { StatusBadge } from '../components/common/StatusBadge';
 import { useAuth } from '../hooks/useAuth';
 
 export const DashboardLayout = ({
@@ -20,12 +21,15 @@ export const DashboardLayout = ({
       {/* Top Bar */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <BrandLogo size="sm" to="/" />
             <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f1f7f5] border border-[#bfdacf] text-[#174638] text-xs font-semibold capitalize">
               <ShieldCheck className="w-3.5 h-3.5 text-[#1f6e58]" />
               {user?.role} Dashboard
             </span>
+            {user?.role === 'counsellor' && user?.status === 'pending' && (
+              <StatusBadge status="Pending" />
+            )}
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">

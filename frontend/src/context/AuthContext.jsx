@@ -1,142 +1,123 @@
 import React, { createContext, useState, useEffect } from 'react';
 import { ADMIN_ACCOUNT } from '../data/mockData';
+import { authService } from '../services/authService';
 import { usePortal } from '../hooks/usePortal';
 
 export const AuthContext = createContext(null);
 
-const AUTH_USER_KEY = 'campuswell_auth_user_v1';
-const AUTH_TOKEN_KEY = 'campuswell_auth_token_v1';
-
 export const AuthProvider = ({ children }) => {
-  const { students, counsellors, registerMemberProfile } = usePortal();
+  const { students, counsellors, refreshCounsellors } = usePortal();
 
-  const [user, setUser] = useState(() => {
-    try {
-      const stored = localStorage.getItem(AUTH_USER_KEY);
-      return stored ? JSON.parse(stored) : null;
-    } catch {
-      return null;
-    }
-  });
-  const [token, setToken] = useState(() => localStorage.getItem(AUTH_TOKEN_KEY));
+  const [user, setUser] = useState(null);
+  const [token, setToken] = useState(() => sessionStorage.getItem('auth_token'));
   const [isLoading, setIsLoading] = useState(false);
 
-  // Keep signed-in user synchronized if profile is updated in PortalContext
+  // Clean up any legacy localStorage user keys and re-hydrate active JWT session from MongoDB
   useEffect(() => {
-    if (!user) return;
-    if (user.role === 'student') {
-      const updated = students.find((s) => s.id === user.id || s.email === user.email);
-      if (updated && JSON.stringify(updated) !== JSON.stringify(user)) {
-        setUser(updated);
-        localStorage.setItem(AUTH_USER_KEY, JSON.stringify(updated));
-      }
-    } else if (user.role === 'counsellor') {
-      const updated = counsellors.find((c) => c.id === user.id || c.email === user.email);
-      if (updated && JSON.stringify(updated) !== JSON.stringify(user)) {
-        setUser(updated);
-        localStorage.setItem(AUTH_USER_KEY, JSON.stringify(updated));
-      }
-    }
-  }, [students, counsellors, user]);
+    localStorage.removeItem('campuswell_auth_user_v1');
+    localStorage.removeItem('campuswell_auth_token_v1');
 
-  const persistSession = (account) => {
-    const fakeJwt = `cw-session-${account.role}-${Date.now()}`;
-    setUser(account);
-    setToken(fakeJwt);
-    localStorage.setItem(AUTH_USER_KEY, JSON.stringify(account));
-    localStorage.setItem(AUTH_TOKEN_KEY, fakeJwt);
-  };
+    const activeToken = sessionStorage.getItem('auth_token');
+    if (!activeToken) return;
+
+    let cancelled = false;
+    authService
+      .getCurrentUser()
+      .then((res) => {
+        if (!cancelled && res?.data?.user) {
+          setUser(res.data.user);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          sessionStorage.removeItem('auth_token');
+          setToken(null);
+          setUser(null);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   /**
-   * Role-based Login
-   * Matches email against Students, Counsellors, or Admin accounts.
-   * For unknown emails during frontend demo, logs in as a Student session seamlessly.
+   * Authenticate against Express + MongoDB ('students' or 'counsellors' collection)
    */
-  const loginUser = async ({ email }) => {
+  const loginUser = async ({ email, password }) => {
     setIsLoading(true);
     try {
-      const normalized = email.trim().toLowerCase();
+      const response = await authService.login({ email, password });
+      const { token: jwtToken, user: dbUser } = response.data;
 
-      if (normalized === ADMIN_ACCOUNT.email.toLowerCase()) {
-        persistSession(ADMIN_ACCOUNT);
-        return { success: true, user: ADMIN_ACCOUNT };
-      }
-
-      const matchedCounsellor = counsellors.find(
-        (c) => c.email.toLowerCase() === normalized
-      );
-      if (matchedCounsellor) {
-        if (!matchedCounsellor.isActive) {
-          return { success: false, error: 'This counsellor account is currently inactive.' };
-        }
-        persistSession(matchedCounsellor);
-        return { success: true, user: matchedCounsellor };
-      }
-
-      const matchedStudent = students.find(
-        (s) => s.email.toLowerCase() === normalized
-      );
-      if (matchedStudent) {
-        if (!matchedStudent.isActive) {
-          return { success: false, error: 'This student account is currently suspended.' };
-        }
-        persistSession(matchedStudent);
-        return { success: true, user: matchedStudent };
-      }
-
-      // If not found in seeded list, create a local student session for easy testing
-      const guestStudent = registerMemberProfile({
-        fullName: normalized.split('@')[0].replace(/[._]/g, ' '),
-        email: normalized,
-        role: 'student',
-      });
-      persistSession(guestStudent);
-      return { success: true, user: guestStudent };
+      sessionStorage.setItem('auth_token', jwtToken);
+      setToken(jwtToken);
+      setUser(dbUser);
+      return { success: true, user: dbUser, message: response.message };
+    } catch (error) {
+      return { success: false, error: error.message || 'Invalid credentials.' };
     } finally {
       setIsLoading(false);
     }
   };
 
   /**
-   * Instant Demo Sign-in for Student, Counsellor, or Admin
+   * Register new Student or Counsellor directly into MongoDB (saved as status: 'pending')
+   * Does NOT save registered users into localStorage.
    */
-  const demoLogin = (role) => {
-    if (role === 'admin') {
-      persistSession(ADMIN_ACCOUNT);
-      return ADMIN_ACCOUNT;
-    }
-    if (role === 'counsellor') {
-      const target = counsellors[0];
-      persistSession(target);
-      return target;
-    }
-    const target = students[0];
-    persistSession(target);
-    return target;
-  };
-
-  /**
-   * Role-based Registration (Student or Counsellor only)
-   */
-  const registerUser = async ({ fullName, email, role }) => {
+  const registerUser = async ({ fullName, email, password, role }) => {
     setIsLoading(true);
     try {
       if (role !== 'student' && role !== 'counsellor') {
-        return { success: false, error: 'Public registration is restricted to Students and Counsellors.' };
+        return {
+          success: false,
+          error: 'Public registration is restricted to Students and Counsellors.',
+        };
       }
-      const createdAccount = registerMemberProfile({ fullName, email, role });
-      persistSession(createdAccount);
-      return { success: true, user: createdAccount };
+
+      const response = await authService.register({
+        fullName,
+        email,
+        password,
+        role,
+      });
+
+      const { token: jwtToken, user: dbUser } = response.data;
+      sessionStorage.setItem('auth_token', jwtToken);
+      setToken(jwtToken);
+      setUser(dbUser);
+
+      if (dbUser?.role === 'counsellor') {
+        refreshCounsellors();
+      }
+
+      return { success: true, user: dbUser, message: response.message };
+    } catch (error) {
+      return { success: false, error: error.message || 'Registration failed.' };
     } finally {
       setIsLoading(false);
     }
   };
 
+  /**
+   * In-memory only UI preview login (never writes users to localStorage)
+   */
+  const demoLogin = (role) => {
+    const previewUser =
+      role === 'admin'
+        ? ADMIN_ACCOUNT
+        : role === 'counsellor'
+        ? counsellors[0]
+        : students[0];
+    setToken(`demo-preview-${role}`);
+    setUser(previewUser);
+    return previewUser;
+  };
+
   const logoutUser = () => {
+    authService.logout();
     setUser(null);
     setToken(null);
-    localStorage.removeItem(AUTH_USER_KEY);
-    localStorage.removeItem(AUTH_TOKEN_KEY);
   };
 
   return (

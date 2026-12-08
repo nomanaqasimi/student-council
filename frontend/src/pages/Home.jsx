@@ -19,7 +19,7 @@ import { useAuth } from '../hooks/useAuth';
 import { CounsellorCard } from '../components/portal/CounsellorCard';
 import { BookingModal } from '../components/portal/BookingModal';
 import { CounsellorDetailModal } from '../components/portal/CounsellorDetailModal';
-import counsellingRoomImg from '../assets/counselling-room.jpg';
+import counsellingRoomImg from '../assets/counselling-room.png';
 
 const CONCERN_ICONS = {
   academic: BookOpen,
@@ -37,7 +37,7 @@ export const Home = () => {
   const [bookingCounsellor, setBookingCounsellor] = useState(null);
   const [detailCounsellor, setDetailCounsellor] = useState(null);
 
-  const activeCounsellors = counsellors.filter((c) => c.isActive && c.isVerified);
+  const activeCounsellors = counsellors.filter((c) => c.isActive);
   const filteredCounsellors =
     selectedConcern === 'All'
       ? activeCounsellors.slice(0, 3)
@@ -109,15 +109,17 @@ export const Home = () => {
                   alt="Warm and welcoming campus counselling room"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-stone-100 max-w-xs">
+                {/* TODO: Role Preview - Hidden for now */}
+
+                {/* <div className="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-stone-100 max-w-xs">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#1f6e58]">
                     Instant Role Preview
                   </p>
                   <p className="text-xs text-slate-600 mt-0.5 mb-2.5">
                     Explore the interactive Student, Counsellor, or Admin portal:
                   </p>
-                  <div className="flex items-center gap-1.5">
-                    <button
+                  <div className="flex items-center gap-1.5"> */}
+                {/* <button
                       type="button"
                       onClick={() => {
                         demoLogin('student');
@@ -126,8 +128,8 @@ export const Home = () => {
                       className="px-2.5 py-1 rounded-full bg-[#f1f7f5] text-[#174638] text-[11px] font-bold hover:bg-[#dfede8]"
                     >
                       Student
-                    </button>
-                    <button
+                    </button> */}
+                {/* <button
                       type="button"
                       onClick={() => {
                         demoLogin('counsellor');
@@ -146,9 +148,9 @@ export const Home = () => {
                       className="px-2.5 py-1 rounded-full bg-[#fdf1ec] text-[#cb4d26] text-[11px] font-bold hover:bg-[#f9e1d7]"
                     >
                       Admin
-                    </button>
-                  </div>
-                </div>
+                    </button> */}
+                {/* </div>
+                </div> */}
               </div>
             </div>
           </div>
@@ -181,18 +183,16 @@ export const Home = () => {
                 onClick={() =>
                   setSelectedConcern(isSelected ? 'All' : item.label)
                 }
-                className={`p-5 rounded-2xl border text-left transition-all duration-200 ${
-                  isSelected
+                className={`p-5 rounded-2xl border text-left transition-all duration-200 ${isSelected
                     ? 'bg-[#f1f7f5] border-[#1f6e58] shadow-sm ring-2 ring-[#1f6e58]/15'
                     : 'bg-white border-stone-200/80 hover:border-[#bfdacf] hover:shadow-xs'
-                }`}
+                  }`}
               >
                 <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 ${
-                    isSelected
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 ${isSelected
                       ? 'bg-[#1f6e58] text-white'
                       : 'bg-[#f4e6dd] text-[#eb6c44]'
-                  }`}
+                    }`}
                 >
                   <Icon className="w-5 h-5" />
                 </div>

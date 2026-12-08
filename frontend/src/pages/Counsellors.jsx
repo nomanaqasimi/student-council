@@ -18,30 +18,30 @@ export const Counsellors = () => {
   const [bookingCounsellor, setBookingCounsellor] = useState(null);
   const [detailCounsellor, setDetailCounsellor] = useState(null);
 
-  const activeCounsellors = counsellors.filter((c) => c.isActive && c.isVerified);
+  const activeCounsellors = counsellors.filter((c) => c.isActive);
 
   const allLanguages = useMemo(() => {
     const set = new Set();
-    activeCounsellors.forEach((c) => c.languages.forEach((l) => set.add(l)));
+    activeCounsellors.forEach((c) => (c.languages || []).forEach((l) => set.add(l)));
     return ['All', ...Array.from(set)];
   }, [activeCounsellors]);
 
   const filtered = activeCounsellors.filter((c) => {
     const matchesSearch =
       !searchQuery.trim() ||
-      c.fullName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      c.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      c.bio.toLowerCase().includes(searchQuery.toLowerCase());
+      (c.fullName || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (c.title || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (c.bio || '').toLowerCase().includes(searchQuery.toLowerCase());
 
     const matchesSpec =
-      selectedSpec === 'All' || c.specializations.includes(selectedSpec);
+      selectedSpec === 'All' || (c.specializations || []).includes(selectedSpec);
 
     const matchesLang =
-      selectedLanguage === 'All' || c.languages.includes(selectedLanguage);
+      selectedLanguage === 'All' || (c.languages || []).includes(selectedLanguage);
 
     const matchesMode =
       selectedMode === 'All' ||
-      c.sessionModes.some((m) =>
+      (c.sessionModes || []).some((m) =>
         selectedMode === 'Online'
           ? m.toLowerCase().includes('online')
           : m.toLowerCase().includes('in-person')

@@ -1,7 +1,7 @@
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
 import { BrandLogo } from '../components/common/BrandLogo';
-import counsellingRoomImg from '../assets/counselling-room.jpg';
+import counsellingLogInImg from '../assets/login-register.png';
 
 export const AuthLayout = ({ title, subtitle, children }) => {
   return (
@@ -9,13 +9,13 @@ export const AuthLayout = ({ title, subtitle, children }) => {
       {/* Full-bleed background scene on desktop */}
       <div className="hidden lg:block absolute inset-0 z-0 pointer-events-none select-none">
         <img
-          src={counsellingRoomImg}
+          src={counsellingLogInImg}
           alt=""
           aria-hidden="true"
           className="w-full h-full object-cover object-[30%_bottom]"
         />
         {/* Subtle soft warm wash on upper-left to guarantee crisp text contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#f4e6dd]/75 via-[#f4e6dd]/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#ffffff]/85 via-[#f4e6dd]/20 to-transparent" />
 
         {/* Delicate white organic swoosh line & pendant rays matching reference */}
         <svg
@@ -50,7 +50,7 @@ export const AuthLayout = ({ title, subtitle, children }) => {
             <h1 className="text-2xl sm:text-3xl lg:text-[38px] font-extrabold text-[#2f2f2f] tracking-tight leading-tight">
               Welcome to CampusWell!
             </h1>
-            <p className="text-sm sm:text-[15px] text-[#4c4c4c] leading-relaxed max-w-md font-normal">
+            <p className="text-sm sm:text-[15px] text-[#4c4c4c] leading-relaxed max-w-md font-medium">
               You don&apos;t have to take the first step towards your mental well-being alone.
               Create an account and start your student guidance journey with us, today.
             </p>
@@ -60,7 +60,7 @@ export const AuthLayout = ({ title, subtitle, children }) => {
         {/* Mobile/Tablet compact room preview strip */}
         <div className="mt-6 lg:hidden rounded-2xl overflow-hidden h-36 sm:h-48 border border-white/60 shadow-xs">
           <img
-            src={counsellingRoomImg}
+            src={counsellingLogInImg}
             alt="Calm student counselling room"
             className="w-full h-full object-cover object-center"
           />

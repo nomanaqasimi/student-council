@@ -67,7 +67,7 @@ export const StudentDashboard = () => {
   const approvedCount = myAppointments.filter((a) => a.status === 'Approved').length;
   const completedCount = myAppointments.filter((a) => a.status === 'Completed').length;
 
-  const activeCounsellors = counsellors.filter((c) => c.isActive && c.isVerified);
+  const activeCounsellors = counsellors.filter((c) => c.isActive);
 
   const handleSaveProfile = (e) => {
     e.preventDefault();
