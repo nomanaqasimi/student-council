@@ -1,16 +1,18 @@
 import React, { createContext, useState, useEffect } from 'react';
-import { ADMIN_ACCOUNT } from '../data/mockData';
 import { authService } from '../services/authService';
 import { usePortal } from '../hooks/usePortal';
 
 export const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
-  const { students, counsellors, refreshCounsellors } = usePortal();
+  const { refreshCounsellors } = usePortal();
 
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(() => sessionStorage.getItem('auth_token'));
   const [isLoading, setIsLoading] = useState(false);
+  const [isInitializing, setIsInitializing] = useState(() =>
+    Boolean(sessionStorage.getItem('auth_token'))
+  );
 
   // Clean up any legacy localStorage user keys and re-hydrate active JWT session from MongoDB
   useEffect(() => {
@@ -18,7 +20,10 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('campuswell_auth_token_v1');
 
     const activeToken = sessionStorage.getItem('auth_token');
-    if (!activeToken) return;
+    if (!activeToken) {
+      setIsInitializing(false);
+      return;
+    }
 
     let cancelled = false;
     authService
@@ -34,6 +39,9 @@ export const AuthProvider = ({ children }) => {
           setToken(null);
           setUser(null);
         }
+      })
+      .finally(() => {
+        if (!cancelled) setIsInitializing(false);
       });
 
     return () => {
@@ -42,7 +50,7 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   /**
-   * Authenticate against Express + MongoDB ('students' or 'counsellors' collection)
+   * Authenticate against Express + MongoDB ('admins', 'counsellors', or 'students' collection)
    */
   const loginUser = async ({ email, password }) => {
     setIsLoading(true);
@@ -62,8 +70,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   /**
-   * Register new Student or Counsellor directly into MongoDB (saved as status: 'pending')
-   * Does NOT save registered users into localStorage.
+   * Register new Student or Counsellor directly into MongoDB
    */
   const registerUser = async ({ fullName, email, password, role }) => {
     setIsLoading(true);
@@ -99,21 +106,6 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  /**
-   * In-memory only UI preview login (never writes users to localStorage)
-   */
-  const demoLogin = (role) => {
-    const previewUser =
-      role === 'admin'
-        ? ADMIN_ACCOUNT
-        : role === 'counsellor'
-        ? counsellors[0]
-        : students[0];
-    setToken(`demo-preview-${role}`);
-    setUser(previewUser);
-    return previewUser;
-  };
-
   const logoutUser = () => {
     authService.logout();
     setUser(null);
@@ -126,8 +118,8 @@ export const AuthProvider = ({ children }) => {
         user,
         token,
         isLoading,
+        isInitializing,
         loginUser,
-        demoLogin,
         registerUser,
         logoutUser,
         isAuthenticated: !!token && !!user,

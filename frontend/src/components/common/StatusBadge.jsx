@@ -6,6 +6,7 @@ const STATUS_STYLES = {
   Completed: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   Cancelled: 'bg-rose-50 text-rose-700 border-rose-200',
   Active: 'bg-[#f1f7f5] text-[#1f6e58] border-[#bfdacf]',
+  Disabled: 'bg-rose-50 text-rose-700 border-rose-200',
   Inactive: 'bg-slate-100 text-slate-600 border-slate-200',
   Verified: 'bg-[#f1f7f5] text-[#1f6e58] border-[#bfdacf]',
   Unverified: 'bg-amber-50 text-amber-800 border-amber-200',

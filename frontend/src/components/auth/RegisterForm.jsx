@@ -11,7 +11,7 @@ import { useAuth } from '../../hooks/useAuth';
 
 export const RegisterForm = () => {
   const navigate = useNavigate();
-  const { registerUser, demoLogin, isLoading } = useAuth();
+  const { registerUser, isLoading } = useAuth();
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -220,10 +220,9 @@ export const RegisterForm = () => {
       {/* Google + Login Link */}
       <div className="space-y-2">
         <SocialLoginButton
-          onClick={() => {
-            demoLogin(formData.role);
-            navigate(formData.role === 'counsellor' ? '/counsellor' : '/student');
-          }}
+          onClick={() =>
+            setAuthError('Google sign-up is not configured yet. Please register with email and password.')
+          }
           label="Continue with Google"
         />
 

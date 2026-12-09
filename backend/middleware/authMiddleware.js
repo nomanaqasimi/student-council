@@ -1,12 +1,13 @@
 import jwt from 'jsonwebtoken';
 import Student from '../models/Student.js';
 import Counsellor from '../models/Counsellor.js';
+import Admin from '../models/Admin.js';
 import { isDatabaseConnected } from '../config/db.js';
 import { sendError } from '../utils/apiResponse.js';
 
 /**
- * Protect routes by verifying Bearer JWT and loading user from either
- * the 'students' or 'counsellors' MongoDB collection.
+ * Protect routes by verifying Bearer JWT and loading user from
+ * 'admins', 'counsellors', or 'students' MongoDB collection.
  */
 export const protect = async (req, res, next) => {
   try {
@@ -23,11 +24,25 @@ export const protect = async (req, res, next) => {
     const secret = process.env.JWT_SECRET || 'campuswell_dev_jwt_secret_change_in_production';
     const decoded = jwt.verify(token, secret);
 
-    const Model = decoded.role === 'counsellor' ? Counsellor : Student;
+    const Model =
+      decoded.role === 'admin'
+        ? Admin
+        : decoded.role === 'counsellor'
+        ? Counsellor
+        : Student;
+
     const user = await Model.findById(decoded.id).select('-password');
 
     if (!user) {
       return sendError(res, 'Not authorized. User account no longer exists.', 401);
+    }
+
+    if (user.status === 'disabled' || user.isActive === false) {
+      return sendError(
+        res,
+        'Your account has been disabled by an administrator.',
+        403
+      );
     }
 
     req.user = user;

@@ -7,7 +7,7 @@ import { usePortal } from '../../hooks/usePortal';
 
 export const BookingModal = ({ counsellor, onClose, onBooked }) => {
   const navigate = useNavigate();
-  const { user, isAuthenticated, demoLogin } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const { bookAppointment } = usePortal();
 
   const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
@@ -33,17 +33,19 @@ export const BookingModal = ({ counsellor, onClose, onBooked }) => {
       return;
     }
 
-    let studentAccount = user;
-    if (!isAuthenticated) {
-      // Allow seamless demo sign-in as a Student or redirect to login
-      studentAccount = demoLogin('student');
-    } else if (user.role !== 'student') {
-      setError('Only student accounts can book counselling appointments. Switch to a Student account to test booking.');
+    if (!isAuthenticated || !user) {
+      onClose();
+      navigate('/login');
+      return;
+    }
+
+    if (user.role !== 'student') {
+      setError('Only student accounts can book counselling appointments.');
       return;
     }
 
     const created = bookAppointment({
-      student: studentAccount,
+      student: user,
       counsellor,
       concern,
       mode,
@@ -116,8 +118,7 @@ export const BookingModal = ({ counsellor, onClose, onBooked }) => {
           <form onSubmit={handleConfirm} className="p-6 overflow-y-auto space-y-4">
             {!isAuthenticated && (
               <div className="p-3 rounded-xl bg-[#f1f7f5] border border-[#bfdacf] text-xs text-[#174638]">
-                Not signed in yet — confirming will automatically create/open your demo{' '}
-                <strong>Student</strong> session so you can track this appointment.
+                Please sign in with your <strong>Student</strong> account to confirm a booking.
               </div>
             )}
 

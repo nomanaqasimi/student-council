@@ -15,7 +15,6 @@ import {
 import { MainLayout } from '../layouts/MainLayout';
 import { CONCERN_CATEGORIES } from '../data/mockData';
 import { usePortal } from '../hooks/usePortal';
-import { useAuth } from '../hooks/useAuth';
 import { CounsellorCard } from '../components/portal/CounsellorCard';
 import { BookingModal } from '../components/portal/BookingModal';
 import { CounsellorDetailModal } from '../components/portal/CounsellorDetailModal';
@@ -31,7 +30,6 @@ const CONCERN_ICONS = {
 export const Home = () => {
   const navigate = useNavigate();
   const { counsellors } = usePortal();
-  const { demoLogin } = useAuth();
 
   const [selectedConcern, setSelectedConcern] = useState('All');
   const [bookingCounsellor, setBookingCounsellor] = useState(null);
@@ -109,48 +107,6 @@ export const Home = () => {
                   alt="Warm and welcoming campus counselling room"
                   className="w-full h-full object-cover"
                 />
-                {/* TODO: Role Preview - Hidden for now */}
-
-                <div className="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-stone-100 max-w-xs">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#1f6e58]">
-                    Instant Role Preview
-                  </p>
-                  <p className="text-xs text-slate-600 mt-0.5 mb-2.5">
-                    Explore the interactive Student, Counsellor, or Admin portal:
-                  </p>
-                  <div className="flex items-center gap-1.5">
-                <button
-                      type="button"
-                      onClick={() => {
-                        demoLogin('student');
-                        navigate('/student');
-                      }}
-                      className="px-2.5 py-1 rounded-full bg-[#f1f7f5] text-[#174638] text-[11px] font-bold hover:bg-[#dfede8]"
-                    >
-                      Student
-                    </button>
-                <button
-                      type="button"
-                      onClick={() => {
-                        demoLogin('counsellor');
-                        navigate('/counsellor');
-                      }}
-                      className="px-2.5 py-1 rounded-full bg-[#f1f7f5] text-[#174638] text-[11px] font-bold hover:bg-[#dfede8]"
-                    >
-                      Counsellor
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        demoLogin('admin');
-                        navigate('/admin');
-                      }}
-                      className="px-2.5 py-1 rounded-full bg-[#fdf1ec] text-[#cb4d26] text-[11px] font-bold hover:bg-[#f9e1d7]"
-                    >
-                      Admin
-                    </button>
-                </div>
-                </div>
               </div>
             </div>
           </div>

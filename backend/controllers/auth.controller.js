@@ -1,10 +1,11 @@
 import Student from '../models/Student.js';
 import Counsellor from '../models/Counsellor.js';
+import Admin from '../models/Admin.js';
 import { isDatabaseConnected } from '../config/db.js';
 import { generateToken } from '../utils/generateToken.js';
 import { sendSuccess, sendError } from '../utils/apiResponse.js';
 
-const formatAccount = (doc) => {
+export const formatAccount = (doc) => {
   const base = {
     id: doc._id,
     fullName: doc.fullName,
@@ -13,16 +14,29 @@ const formatAccount = (doc) => {
     createdAt: doc.createdAt,
   };
 
+  if (doc.role === 'admin') {
+    return base;
+  }
+
+  const isAccountActive = doc.status !== 'disabled' && doc.isActive !== false;
+  const accountStatus = isAccountActive ? 'active' : 'disabled';
+
   if (doc.role === 'student') {
     return {
       ...base,
-      department: doc.department,
-      academicYear: doc.academicYear,
+      status: accountStatus,
+      isActive: isAccountActive,
+      studentId: `CW-${String(doc._id).slice(-4).toUpperCase()}`,
+      department: doc.department || 'General Studies',
+      academicYear: doc.academicYear || '1st Year (Semester 1)',
+      gpa: 'N/A',
     };
   }
 
   return {
     ...base,
+    status: accountStatus,
+    isActive: isAccountActive,
     title: doc.title || 'Campus Guidance Counsellor',
     qualifications: doc.qualifications || 'Counselling Psychology',
     experienceYears: doc.experienceYears ?? 2,
@@ -48,12 +62,11 @@ const formatAccount = (doc) => {
     rating: doc.rating ?? 5.0,
     reviewCount: doc.reviewCount ?? 0,
     isVerified: true,
-    isActive: true,
   };
 };
 
 /**
- * @desc    Register a new Student or Counsellor into its own MongoDB collection
+ * @desc    Register a new Student or Counsellor (status defaults to 'active')
  * @route   POST /api/v1/auth/register
  * @access  Public (Admin registration blocked)
  */
@@ -87,12 +100,13 @@ export const register = async (req, res, next) => {
 
     const normalizedEmail = email.trim().toLowerCase();
 
-    const [existingStudent, existingCounsellor] = await Promise.all([
+    const [existingStudent, existingCounsellor, existingAdmin] = await Promise.all([
       Student.findOne({ email: normalizedEmail }),
       Counsellor.findOne({ email: normalizedEmail }),
+      Admin.findOne({ email: normalizedEmail }),
     ]);
 
-    if (existingStudent || existingCounsellor) {
+    if (existingStudent || existingCounsellor || existingAdmin) {
       return sendError(res, 'An account with this email already exists.', 409);
     }
 
@@ -103,6 +117,8 @@ export const register = async (req, res, next) => {
       email: normalizedEmail,
       password,
       role,
+      status: 'active',
+      isActive: true,
     });
 
     const token = generateToken(createdAccount._id, createdAccount.role);
@@ -122,7 +138,7 @@ export const register = async (req, res, next) => {
 };
 
 /**
- * @desc    Authenticate student or counsellor against MongoDB collections
+ * @desc    Authenticate admin, counsellor, or student against MongoDB collections
  * @route   POST /api/v1/auth/login
  * @access  Public
  */
@@ -144,15 +160,27 @@ export const login = async (req, res, next) => {
 
     const normalizedEmail = email.trim().toLowerCase();
 
-    const [studentDoc, counsellorDoc] = await Promise.all([
-      Student.findOne({ email: normalizedEmail }).select('+password'),
+    const [adminDoc, counsellorDoc, studentDoc] = await Promise.all([
+      Admin.findOne({ email: normalizedEmail }).select('+password'),
       Counsellor.findOne({ email: normalizedEmail }).select('+password'),
+      Student.findOne({ email: normalizedEmail }).select('+password'),
     ]);
 
-    const account = counsellorDoc || studentDoc;
+    const account = adminDoc || counsellorDoc || studentDoc;
 
     if (!account || !(await account.matchPassword(password))) {
       return sendError(res, 'Invalid email or password.', 401);
+    }
+
+    if (
+      account.role !== 'admin' &&
+      (account.status === 'disabled' || account.isActive === false)
+    ) {
+      return sendError(
+        res,
+        'Your account has been disabled by an administrator.',
+        403
+      );
     }
 
     const token = generateToken(account._id, account.role);
@@ -183,7 +211,7 @@ export const getMe = async (req, res) => {
 };
 
 /**
- * @desc    Fetch counsellors saved in MongoDB so they appear in frontend search
+ * @desc    Fetch active counsellors saved in MongoDB for public & student search
  * @route   GET /api/v1/auth/counsellors
  * @access  Public
  */
@@ -193,13 +221,40 @@ export const getCounsellorsFromDB = async (req, res, next) => {
       return sendError(res, 'Database connection is not active.', 503);
     }
 
-    const counsellors = await Counsellor.find({})
+    const counsellors = await Counsellor.find({
+      status: { $ne: 'disabled' },
+      isActive: { $ne: false },
+    })
       .select('-password')
       .sort({ createdAt: -1 });
 
     return sendSuccess(res, 'Counsellors retrieved.', {
       count: counsellors.length,
       counsellors: counsellors.map(formatAccount),
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * @desc    Fetch students saved in MongoDB (Admin only)
+ * @route   GET /api/v1/auth/students
+ * @access  Private (Admin)
+ */
+export const getStudentsForAdmin = async (req, res, next) => {
+  try {
+    if (!isDatabaseConnected()) {
+      return sendError(res, 'Database connection is not active.', 503);
+    }
+
+    const students = await Student.find({})
+      .select('-password')
+      .sort({ createdAt: -1 });
+
+    return sendSuccess(res, 'Students retrieved.', {
+      count: students.length,
+      students: students.map(formatAccount),
     });
   } catch (error) {
     next(error);

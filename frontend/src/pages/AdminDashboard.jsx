@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Users,
   HeartHandshake,
@@ -18,12 +18,35 @@ export const AdminDashboard = () => {
     students,
     counsellors,
     appointments,
+    refreshAdminDirectory,
     toggleStudentStatus,
     toggleCounsellorVerified,
     toggleCounsellorStatus,
     removeStudent,
     removeCounsellor,
   } = usePortal();
+
+  const [actionFeedback, setActionFeedback] = useState(null);
+
+  useEffect(() => {
+    refreshAdminDirectory();
+  }, [refreshAdminDirectory]);
+
+  const handleAction = async (fn, successMsg) => {
+    setActionFeedback(null);
+    try {
+      const res = await fn();
+      setActionFeedback({
+        type: 'success',
+        message: res?.message || successMsg,
+      });
+    } catch (err) {
+      setActionFeedback({
+        type: 'error',
+        message: err.message || 'Action failed.',
+      });
+    }
+  };
 
   const [activeTab, setActiveTab] = useState('students');
   const [searchTerm, setSearchTerm] = useState('');
@@ -32,17 +55,17 @@ export const AdminDashboard = () => {
   const filteredStudents = students.filter(
     (s) =>
       !searchTerm.trim() ||
-      s.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      s.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      s.department.toLowerCase().includes(searchTerm.toLowerCase())
+      (s.fullName || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (s.email || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (s.department || '').toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const filteredCounsellors = counsellors.filter(
     (c) =>
       !searchTerm.trim() ||
-      c.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      c.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      c.title.toLowerCase().includes(searchTerm.toLowerCase())
+      (c.fullName || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (c.email || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (c.title || '').toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const filteredAppointments =
@@ -106,6 +129,19 @@ export const AdminDashboard = () => {
         />
       </div>
 
+      {/* Action Feedback Banner */}
+      {actionFeedback && (
+        <div
+          className={`mb-5 px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium ${
+            actionFeedback.type === 'error'
+              ? 'bg-rose-50 border-rose-200 text-rose-700'
+              : 'bg-[#f1f7f5] border-[#bfdacf] text-[#174638]'
+          }`}
+        >
+          {actionFeedback.message}
+        </div>
+      )}
+
       {/* TAB 1: MANAGE STUDENTS */}
       {activeTab === 'students' && (
         <div className="bg-white rounded-2xl border border-stone-200/80 shadow-xs overflow-hidden">
@@ -152,21 +188,39 @@ export const AdminDashboard = () => {
                       <p className="text-xs text-slate-500">GPA: {stu.gpa}</p>
                     </td>
                     <td className="py-3.5 px-4">
-                      <StatusBadge status={stu.isActive ? 'Active' : 'Inactive'} />
+                      <StatusBadge
+                        status={
+                          stu.status === 'disabled' || stu.isActive === false
+                            ? 'Disabled'
+                            : 'Active'
+                        }
+                      />
                     </td>
                     <td className="py-3.5 px-5 text-right space-x-2 whitespace-nowrap">
                       <button
                         type="button"
-                        onClick={() => toggleStudentStatus(stu.id)}
+                        onClick={() =>
+                          handleAction(
+                            () => toggleStudentStatus(stu.id),
+                            'Student status updated.'
+                          )
+                        }
                         className="px-3 py-1.5 rounded-full border border-stone-300 text-xs font-semibold text-slate-700 hover:bg-stone-50"
                       >
-                        {stu.isActive ? 'Suspend' : 'Activate'}
+                        {stu.status === 'disabled' || stu.isActive === false
+                          ? 'Enable'
+                          : 'Disable'}
                       </button>
                       <button
                         type="button"
-                        onClick={() => removeStudent(stu.id)}
+                        onClick={() =>
+                          handleAction(
+                            () => removeStudent(stu.id),
+                            'Student permanently deleted.'
+                          )
+                        }
                         className="p-1.5 rounded-full text-rose-600 hover:bg-rose-50 inline-flex align-middle"
-                        title="Remove student"
+                        title="Delete student from database"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -239,7 +293,13 @@ export const AdminDashboard = () => {
                       <StatusBadge status={c.isVerified ? 'Verified' : 'Unverified'} />
                     </td>
                     <td className="py-3.5 px-4">
-                      <StatusBadge status={c.isActive ? 'Active' : 'Inactive'} />
+                      <StatusBadge
+                        status={
+                          c.status === 'disabled' || c.isActive === false
+                            ? 'Disabled'
+                            : 'Active'
+                        }
+                      />
                     </td>
                     <td className="py-3.5 px-5 text-right space-x-2 whitespace-nowrap">
                       <button
@@ -251,16 +311,28 @@ export const AdminDashboard = () => {
                       </button>
                       <button
                         type="button"
-                        onClick={() => toggleCounsellorStatus(c.id)}
+                        onClick={() =>
+                          handleAction(
+                            () => toggleCounsellorStatus(c.id),
+                            'Counsellor status updated.'
+                          )
+                        }
                         className="px-3 py-1.5 rounded-full border border-stone-300 text-xs font-semibold text-slate-700 hover:bg-stone-50"
                       >
-                        {c.isActive ? 'Disable' : 'Enable'}
+                        {c.status === 'disabled' || c.isActive === false
+                          ? 'Enable'
+                          : 'Disable'}
                       </button>
                       <button
                         type="button"
-                        onClick={() => removeCounsellor(c.id)}
+                        onClick={() =>
+                          handleAction(
+                            () => removeCounsellor(c.id),
+                            'Counsellor permanently deleted.'
+                          )
+                        }
                         className="p-1.5 rounded-full text-rose-600 hover:bg-rose-50 inline-flex align-middle"
-                        title="Remove counsellor"
+                        title="Delete counsellor from database"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

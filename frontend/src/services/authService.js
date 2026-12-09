@@ -44,6 +44,15 @@ export const authService = {
   },
 
   /**
+   * Fetch students stored in MongoDB (Admin JWT required)
+   */
+  getStudents: async () => {
+    return apiClient('/auth/students', {
+      method: 'GET',
+    });
+  },
+
+  /**
    * Clear active session token
    */
   logout: () => {

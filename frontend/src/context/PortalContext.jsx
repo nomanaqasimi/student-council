@@ -5,8 +5,11 @@ import {
   INITIAL_APPOINTMENTS,
 } from '../data/mockData';
 import { authService } from '../services/authService';
+import { adminService } from '../services/adminService';
 
 export const PortalContext = createContext(null);
+
+const isMongoId = (id) => typeof id === 'string' && /^[a-f\d]{24}$/i.test(id);
 
 export const PortalProvider = ({ children }) => {
   // Keep user lists purely in-memory; registered users live in MongoDB
@@ -14,6 +17,7 @@ export const PortalProvider = ({ children }) => {
   const [counsellors, setCounsellors] = useState(INITIAL_COUNSELLORS);
   const [appointments, setAppointments] = useState(INITIAL_APPOINTMENTS);
 
+  // Public/Student search loader: loads only active counsellors from MongoDB
   const refreshCounsellors = useCallback(async () => {
     try {
       const response = await authService.getCounsellors();
@@ -29,6 +33,37 @@ export const PortalProvider = ({ children }) => {
       // Keep fallback seeded counsellors if backend is unreachable
     }
   }, []);
+
+  // Admin loader: loads ALL students and ALL counsellors (active + disabled) from MongoDB
+  const refreshAdminDirectory = useCallback(async () => {
+    try {
+      const [stuRes, cnsRes] = await Promise.all([
+        adminService.getStudents(),
+        adminService.getCounsellors(),
+      ]);
+
+      const dbStudents = stuRes?.data?.students || [];
+      const dbCounsellors = cnsRes?.data?.counsellors || [];
+
+      const stuEmails = new Set(dbStudents.map((s) => s.email.toLowerCase()));
+      const cnsEmails = new Set(dbCounsellors.map((c) => c.email.toLowerCase()));
+
+      setStudents([
+        ...dbStudents,
+        ...INITIAL_STUDENTS.filter((s) => !stuEmails.has(s.email.toLowerCase())),
+      ]);
+      setCounsellors([
+        ...dbCounsellors,
+        ...INITIAL_COUNSELLORS.filter((c) => !cnsEmails.has(c.email.toLowerCase())),
+      ]);
+    } catch {
+      // Ignore if not authenticated as Admin
+    }
+  }, []);
+
+  const refreshStudents = useCallback(async () => {
+    await refreshAdminDirectory();
+  }, [refreshAdminDirectory]);
 
   // Clear any previously cached user records from localStorage & load DB counsellors
   useEffect(() => {
@@ -52,7 +87,6 @@ export const PortalProvider = ({ children }) => {
     );
   };
 
-  // Book a new counselling appointment (defaults to Pending)
   const bookAppointment = ({
     student,
     counsellor,
@@ -129,9 +163,28 @@ export const PortalProvider = ({ children }) => {
     }
   };
 
-  const toggleStudentStatus = (studentId) => {
+  const toggleStudentStatus = async (studentId) => {
+    if (isMongoId(studentId)) {
+      const response = await adminService.toggleStudentStatus(studentId);
+      const updated = response?.data?.student;
+      if (updated) {
+        setStudents((prev) =>
+          prev.map((s) => (s.id === studentId ? updated : s))
+        );
+      }
+      return response;
+    }
+
     setStudents((prev) =>
-      prev.map((s) => (s.id === studentId ? { ...s, isActive: !s.isActive } : s))
+      prev.map((s) => {
+        if (s.id !== studentId) return s;
+        const nextActive = !s.isActive;
+        return {
+          ...s,
+          isActive: nextActive,
+          status: nextActive ? 'active' : 'disabled',
+        };
+      })
     );
   };
 
@@ -143,17 +196,42 @@ export const PortalProvider = ({ children }) => {
     );
   };
 
-  const toggleCounsellorStatus = (counsellorId) => {
+  const toggleCounsellorStatus = async (counsellorId) => {
+    if (isMongoId(counsellorId)) {
+      const response = await adminService.toggleCounsellorStatus(counsellorId);
+      const updated = response?.data?.counsellor;
+      if (updated) {
+        setCounsellors((prev) =>
+          prev.map((c) => (c.id === counsellorId ? updated : c))
+        );
+      }
+      return response;
+    }
+
     setCounsellors((prev) =>
-      prev.map((c) => (c.id === counsellorId ? { ...c, isActive: !c.isActive } : c))
+      prev.map((c) => {
+        if (c.id !== counsellorId) return c;
+        const nextActive = !c.isActive;
+        return {
+          ...c,
+          isActive: nextActive,
+          status: nextActive ? 'active' : 'disabled',
+        };
+      })
     );
   };
 
-  const removeStudent = (studentId) => {
+  const removeStudent = async (studentId) => {
+    if (isMongoId(studentId)) {
+      await adminService.deleteStudent(studentId);
+    }
     setStudents((prev) => prev.filter((s) => s.id !== studentId));
   };
 
-  const removeCounsellor = (counsellorId) => {
+  const removeCounsellor = async (counsellorId) => {
+    if (isMongoId(counsellorId)) {
+      await adminService.deleteCounsellor(counsellorId);
+    }
     setCounsellors((prev) => prev.filter((c) => c.id !== counsellorId));
   };
 
@@ -164,6 +242,8 @@ export const PortalProvider = ({ children }) => {
         counsellors,
         appointments,
         refreshCounsellors,
+        refreshStudents,
+        refreshAdminDirectory,
         updateStudentProfile,
         updateCounsellorProfile,
         bookAppointment,

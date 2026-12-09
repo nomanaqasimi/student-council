@@ -10,7 +10,7 @@ import { useAuth } from '../../hooks/useAuth';
 
 export const LoginForm = () => {
   const navigate = useNavigate();
-  const { loginUser, demoLogin, isLoading } = useAuth();
+  const { loginUser, isLoading } = useAuth();
 
   const [formData, setFormData] = useState({
     email: '',
@@ -69,11 +69,6 @@ export const LoginForm = () => {
     } else {
       setAuthError(result.error || 'Unable to sign in.');
     }
-  };
-
-  const handleDemoAccess = (role) => {
-    const account = demoLogin(role);
-    routeByRole(account.role);
   };
 
   return (
@@ -148,7 +143,9 @@ export const LoginForm = () => {
       {/* Social & Register Switch */}
       <div className="space-y-2">
         <SocialLoginButton
-          onClick={() => handleDemoAccess('student')}
+          onClick={() =>
+            setAuthError('Google sign-in is not configured yet. Please sign in with email and password.')
+          }
           label="Continue with Google"
         />
 

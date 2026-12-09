@@ -35,6 +35,15 @@ const studentSchema = new mongoose.Schema(
       default: 'student',
       immutable: true,
     },
+    status: {
+      type: String,
+      enum: ['active', 'disabled'],
+      default: 'active',
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
     department: {
       type: String,
       trim: true,

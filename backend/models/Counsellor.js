@@ -35,6 +35,15 @@ const counsellorSchema = new mongoose.Schema(
       default: 'counsellor',
       immutable: true,
     },
+    status: {
+      type: String,
+      enum: ['active', 'disabled'],
+      default: 'active',
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
     title: {
       type: String,
       trim: true,
