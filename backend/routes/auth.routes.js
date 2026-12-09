@@ -7,12 +7,13 @@ import {
   getStudentsForAdmin,
 } from '../controllers/auth.controller.js';
 import { protect, authorizeRoles } from '../middleware/authMiddleware.js';
+import { authLimiter } from '../middleware/rateLimiter.js';
 
 const router = Router();
 
-// Authentication routes
-router.post('/register', register);
-router.post('/login', login);
+// Authentication routes (with stricter auth rate limiter on login/register)
+router.post('/register', authLimiter, register);
+router.post('/login', authLimiter, login);
 router.get('/me', protect, getMe);
 
 // Read-only directory routes from MongoDB

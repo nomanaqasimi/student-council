@@ -3,6 +3,7 @@ import Student from '../models/Student.js';
 import Counsellor from '../models/Counsellor.js';
 import Admin from '../models/Admin.js';
 import { isDatabaseConnected } from '../config/db.js';
+import { getJwtSecret } from '../utils/generateToken.js';
 import { sendError } from '../utils/apiResponse.js';
 
 /**
@@ -21,8 +22,7 @@ export const protect = async (req, res, next) => {
     }
 
     const token = authHeader.split(' ')[1];
-    const secret = process.env.JWT_SECRET || 'campuswell_dev_jwt_secret_change_in_production';
-    const decoded = jwt.verify(token, secret);
+    const decoded = jwt.verify(token, getJwtSecret());
 
     const Model =
       decoded.role === 'admin'

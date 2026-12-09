@@ -9,6 +9,14 @@ export const errorHandler = (err, req, res, next) => {
     });
   }
 
+  if (err.message && err.message.startsWith('CORS policy blocked origin')) {
+    return res.status(403).json({
+      success: false,
+      message: err.message,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
   console.error(`[Error] ${req.method} ${req.originalUrl}:`, err.message);
 
   return res.status(statusCode).json({

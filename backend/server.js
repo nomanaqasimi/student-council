@@ -1,3 +1,4 @@
+
 import dotenv from 'dotenv';
 dotenv.config();
 
@@ -7,24 +8,47 @@ import { seedAdminAccount } from './config/seedAdmin.js';
 
 const PORT = process.env.PORT || 5000;
 
+let server;
+
 const startServer = async () => {
-  await connectDB();
-  await seedAdminAccount();
+  try {
+    await connectDB();
+    await seedAdminAccount();
 
-  const server = app.listen(PORT, () => {
-    console.log('====================================================');
-    console.log(' Student Counselling Portal Auth API');
-    console.log(` Mode:   ${process.env.NODE_ENV || 'development'}`);
-    console.log(` Port:   ${PORT}`);
-    console.log(` Health: http://127.0.0.1:${PORT}/api/v1/health`);
-    console.log('====================================================');
-  });
-
-  process.on('SIGTERM', () => {
-    server.close(() => {
-      console.info('[Server] Process terminated.');
+    server = app.listen(PORT, () => {
+      console.log('==========================================');
+      console.log(' Student Counselling Portal API');
+      console.log(` Mode: ${process.env.NODE_ENV || 'development'}`);
+      console.log(` Port: ${PORT}`);
+      console.log(` Health: http://localhost:${PORT}/api/v1/health`);
+      console.log('==========================================');
     });
-  });
+
+    server.on('error', (error) => {
+      console.error('[Server Error]', error.message);
+      process.exit(1);
+    });
+
+  } catch (error) {
+    console.error('[Startup Error]', error.message);
+    process.exit(1);
+  }
 };
+
+const shutdown = (signal) => {
+  console.log(`\n[Server] ${signal} received. Closing server...`);
+
+  if (server) {
+    server.close(() => {
+      console.log('[Server] HTTP server closed.');
+      process.exit(0);
+    });
+  } else {
+    process.exit(0);
+  }
+};
+
+process.once('SIGTERM', () => shutdown('SIGTERM'));
+process.once('SIGINT', () => shutdown('SIGINT'));
 
 startServer();
