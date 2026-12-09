@@ -4,8 +4,6 @@ import {
   login,
   getMe,
   getCounsellorsFromDB,
-  getPendingRequests,
-  approveRequest,
 } from '../controllers/auth.controller.js';
 import { protect } from '../middleware/authMiddleware.js';
 
@@ -18,9 +16,5 @@ router.get('/me', protect, getMe);
 
 // Read-only counsellors directory from MongoDB
 router.get('/counsellors', getCounsellorsFromDB);
-
-// Pending requests inspection + unimplemented approve stub
-router.get('/requests/pending', protect, getPendingRequests);
-router.patch('/requests/:id/approve', approveRequest);
 
 export default router;

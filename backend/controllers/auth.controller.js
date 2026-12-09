@@ -10,8 +10,6 @@ const formatAccount = (doc) => {
     fullName: doc.fullName,
     email: doc.email,
     role: doc.role,
-    status: doc.status,
-    isApproved: doc.isApproved,
     createdAt: doc.createdAt,
   };
 
@@ -49,13 +47,13 @@ const formatAccount = (doc) => {
         : ['10:00 AM', '02:00 PM', '04:00 PM'],
     rating: doc.rating ?? 5.0,
     reviewCount: doc.reviewCount ?? 0,
-    isVerified: Boolean(doc.isApproved),
-    isActive: doc.isActive !== false,
+    isVerified: true,
+    isActive: true,
   };
 };
 
 /**
- * @desc    Register a new Student (active) or Counsellor (pending) into its own MongoDB collection
+ * @desc    Register a new Student or Counsellor into its own MongoDB collection
  * @route   POST /api/v1/auth/register
  * @access  Public (Admin registration blocked)
  */
@@ -98,36 +96,20 @@ export const register = async (req, res, next) => {
       return sendError(res, 'An account with this email already exists.', 409);
     }
 
-    let createdAccount;
-    if (role === 'counsellor') {
-      // Counsellor registrations start in pending state until approved
-      createdAccount = await Counsellor.create({
-        fullName: fullName.trim(),
-        email: normalizedEmail,
-        password,
-        role: 'counsellor',
-        status: 'pending',
-        isApproved: false,
-      });
-    } else {
-      // Students are active immediately (appointments start as pending when booked)
-      createdAccount = await Student.create({
-        fullName: fullName.trim(),
-        email: normalizedEmail,
-        password,
-        role: 'student',
-        status: 'active',
-        isApproved: true,
-      });
-    }
+    const Model = role === 'counsellor' ? Counsellor : Student;
+
+    const createdAccount = await Model.create({
+      fullName: fullName.trim(),
+      email: normalizedEmail,
+      password,
+      role,
+    });
 
     const token = generateToken(createdAccount._id, createdAccount.role);
 
     return sendSuccess(
       res,
-      role === 'counsellor'
-        ? 'Counsellor registration submitted. Your account request is currently pending approval.'
-        : 'Student account registered successfully.',
+      'Registration successful.',
       {
         token,
         user: formatAccount(createdAccount),
@@ -177,9 +159,7 @@ export const login = async (req, res, next) => {
 
     return sendSuccess(
       res,
-      account.role === 'counsellor' && account.status === 'pending'
-        ? 'Login successful. Your counsellor account is still pending approval.'
-        : 'Login successful.',
+      'Login successful.',
       {
         token,
         user: formatAccount(account),
@@ -224,41 +204,4 @@ export const getCounsellorsFromDB = async (req, res, next) => {
   } catch (error) {
     next(error);
   }
-};
-
-/**
- * @desc    List pending counsellor registration requests
- * @route   GET /api/v1/auth/requests/pending
- * @access  Private (JWT required)
- */
-export const getPendingRequests = async (req, res, next) => {
-  try {
-    if (!isDatabaseConnected()) {
-      return sendError(res, 'Database connection is not active.', 503);
-    }
-
-    const pendingCounsellors = await Counsellor.find({ status: 'pending' })
-      .select('-password')
-      .sort({ createdAt: -1 });
-
-    return sendSuccess(res, 'Pending counsellor requests retrieved.', {
-      count: pendingCounsellors.length,
-      requests: pendingCounsellors.map(formatAccount),
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
-/**
- * @desc    Approve request endpoint (intentionally disabled for now)
- * @route   PATCH /api/v1/auth/requests/:id/approve
- * @access  Stub
- */
-export const approveRequest = async (req, res) => {
-  return sendError(
-    res,
-    'Approval functionality is not active right now. Counsellor requests remain in pending status.',
-    501
-  );
 };

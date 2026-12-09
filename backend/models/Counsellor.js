@@ -3,7 +3,6 @@ import bcrypt from 'bcryptjs';
 
 /**
  * Counsellor Schema -> 'counsellors' collection in MongoDB
- * All new counsellor registrations start as status: 'pending' (isApproved: false).
  */
 const counsellorSchema = new mongoose.Schema(
   {
@@ -35,15 +34,6 @@ const counsellorSchema = new mongoose.Schema(
       type: String,
       default: 'counsellor',
       immutable: true,
-    },
-    status: {
-      type: String,
-      enum: ['pending', 'approved', 'rejected'],
-      default: 'pending',
-    },
-    isApproved: {
-      type: Boolean,
-      default: false,
     },
     title: {
       type: String,

@@ -24,15 +24,11 @@ export const CounsellorCard = ({ counsellor, onBook, onViewProfile }) => {
               <h3 className="text-base font-bold text-[#2f2f2f] truncate">
                 {counsellor.fullName}
               </h3>
-              {counsellor.isVerified ? (
+              {counsellor.isVerified && (
                 <BadgeCheck
                   className="w-4 h-4 text-[#1f6e58] shrink-0"
                   title="Verified Campus Counsellor"
                 />
-              ) : (
-                <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-semibold">
-                  New
-                </span>
               )}
             </div>
             <p className="text-xs font-medium text-[#1f6e58] mt-0.5">

@@ -3,7 +3,6 @@ import bcrypt from 'bcryptjs';
 
 /**
  * Student Schema -> 'students' collection in MongoDB
- * Students are active immediately upon registration (no approval needed before booking).
  */
 const studentSchema = new mongoose.Schema(
   {
@@ -35,15 +34,6 @@ const studentSchema = new mongoose.Schema(
       type: String,
       default: 'student',
       immutable: true,
-    },
-    status: {
-      type: String,
-      enum: ['active', 'suspended'],
-      default: 'active',
-    },
-    isApproved: {
-      type: Boolean,
-      default: true,
     },
     department: {
       type: String,
