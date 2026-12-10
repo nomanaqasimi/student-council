@@ -18,6 +18,8 @@ export const AdminDashboard = () => {
     students,
     counsellors,
     appointments,
+    isLoadingDirectory,
+    directoryError,
     refreshAdminDirectory,
     toggleStudentStatus,
     toggleCounsellorVerified,
@@ -129,14 +131,36 @@ export const AdminDashboard = () => {
         />
       </div>
 
+      {/* Directory Sync Status / Error Banner */}
+      {(isLoadingDirectory || directoryError) && (
+        <div
+          className={`mb-5 px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-between gap-3 ${directoryError
+            ? 'bg-rose-50 border-rose-200 text-rose-700'
+            : 'bg-stone-50 border-stone-200 text-slate-600'
+            }`}
+        >
+          <span>
+            {directoryError || 'Syncing students and counsellors from database...'}
+          </span>
+          {directoryError && (
+            <button
+              type="button"
+              onClick={refreshAdminDirectory}
+              className="text-xs font-semibold text-[#1f6e58] hover:underline shrink-0"
+            >
+              Retry
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Action Feedback Banner */}
       {actionFeedback && (
         <div
-          className={`mb-5 px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium ${
-            actionFeedback.type === 'error'
-              ? 'bg-rose-50 border-rose-200 text-rose-700'
-              : 'bg-[#f1f7f5] border-[#bfdacf] text-[#174638]'
-          }`}
+          className={`mb-5 px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium ${actionFeedback.type === 'error'
+            ? 'bg-rose-50 border-rose-200 text-rose-700'
+            : 'bg-[#f1f7f5] border-[#bfdacf] text-[#174638]'
+            }`}
         >
           {actionFeedback.message}
         </div>
@@ -358,11 +382,10 @@ export const AdminDashboard = () => {
                   key={status}
                   type="button"
                   onClick={() => setAptFilter(status)}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                    aptFilter === status
-                      ? 'bg-[#1f6e58] text-white'
-                      : 'bg-stone-100 text-slate-600 hover:bg-stone-200'
-                  }`}
+                  className={`px-3 py-1 rounded-full text-xs font-semibold ${aptFilter === status
+                    ? 'bg-[#1f6e58] text-white'
+                    : 'bg-stone-100 text-slate-600 hover:bg-stone-200'
+                    }`}
                 >
                   {status}
                 </button>

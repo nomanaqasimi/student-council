@@ -12,13 +12,16 @@ export const PortalContext = createContext(null);
 const isMongoId = (id) => typeof id === 'string' && /^[a-f\d]{24}$/i.test(id);
 
 export const PortalProvider = ({ children }) => {
-  // Keep user lists purely in-memory; registered users live in MongoDB
   const [students, setStudents] = useState(INITIAL_STUDENTS);
   const [counsellors, setCounsellors] = useState(INITIAL_COUNSELLORS);
   const [appointments, setAppointments] = useState(INITIAL_APPOINTMENTS);
+  const [isLoadingDirectory, setIsLoadingDirectory] = useState(false);
+  const [directoryError, setDirectoryError] = useState('');
 
-  // Public/Student search loader: loads only active counsellors from MongoDB
+  // Public/Student search loader: loads active counsellors from MongoDB
   const refreshCounsellors = useCallback(async () => {
+    setIsLoadingDirectory(true);
+    setDirectoryError('');
     try {
       const response = await authService.getCounsellors();
       const dbCounsellors = response?.data?.counsellors || [];
@@ -29,13 +32,17 @@ export const PortalProvider = ({ children }) => {
       );
 
       setCounsellors([...dbCounsellors, ...remainingSeeded]);
-    } catch {
-      // Keep fallback seeded counsellors if backend is unreachable
+    } catch (error) {
+      setDirectoryError(error.message || 'Unable to sync counsellors from server.');
+    } finally {
+      setIsLoadingDirectory(false);
     }
   }, []);
 
   // Admin loader: loads ALL students and ALL counsellors (active + disabled) from MongoDB
   const refreshAdminDirectory = useCallback(async () => {
+    setIsLoadingDirectory(true);
+    setDirectoryError('');
     try {
       const [stuRes, cnsRes] = await Promise.all([
         adminService.getStudents(),
@@ -56,14 +63,12 @@ export const PortalProvider = ({ children }) => {
         ...dbCounsellors,
         ...INITIAL_COUNSELLORS.filter((c) => !cnsEmails.has(c.email.toLowerCase())),
       ]);
-    } catch {
-      // Ignore if not authenticated as Admin
+    } catch (error) {
+      setDirectoryError(error.message || 'Unable to load directory from server.');
+    } finally {
+      setIsLoadingDirectory(false);
     }
   }, []);
-
-  const refreshStudents = useCallback(async () => {
-    await refreshAdminDirectory();
-  }, [refreshAdminDirectory]);
 
   // Clear any previously cached user records from localStorage & load DB counsellors
   useEffect(() => {
@@ -241,8 +246,9 @@ export const PortalProvider = ({ children }) => {
         students,
         counsellors,
         appointments,
+        isLoadingDirectory,
+        directoryError,
         refreshCounsellors,
-        refreshStudents,
         refreshAdminDirectory,
         updateStudentProfile,
         updateCounsellorProfile,

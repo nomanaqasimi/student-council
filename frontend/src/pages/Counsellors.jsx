@@ -8,7 +8,12 @@ import { BookingModal } from '../components/portal/BookingModal';
 import { CounsellorDetailModal } from '../components/portal/CounsellorDetailModal';
 
 export const Counsellors = () => {
-  const { counsellors } = usePortal();
+  const {
+    counsellors,
+    isLoadingDirectory,
+    directoryError,
+    refreshCounsellors,
+  } = usePortal();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSpec, setSelectedSpec] = useState('All');
@@ -119,29 +124,48 @@ export const Counsellors = () => {
 
       {/* Results Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        {directoryError && (
+          <div className="mb-5 px-4 py-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center justify-between gap-3">
+            <span>{directoryError} Showing cached sample counsellors.</span>
+            <button
+              type="button"
+              onClick={refreshCounsellors}
+              className="font-semibold text-[#1f6e58] hover:underline shrink-0"
+            >
+              Retry
+            </button>
+          </div>
+        )}
+
         <div className="flex items-center justify-between mb-6 text-xs sm:text-sm text-slate-600">
           <span className="inline-flex items-center gap-1.5 font-medium">
             <SlidersHorizontal className="w-4 h-4 text-[#1f6e58]" />
-            Showing <strong>{filtered.length}</strong> available counsellor(s)
+            {isLoadingDirectory ? (
+              <span>Syncing counsellors from server...</span>
+            ) : (
+              <>
+                Showing <strong>{filtered.length}</strong> available counsellor(s)
+              </>
+            )}
           </span>
 
           {(searchQuery ||
             selectedSpec !== 'All' ||
             selectedLanguage !== 'All' ||
             selectedMode !== 'All') && (
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery('');
-                setSelectedSpec('All');
-                setSelectedLanguage('All');
-                setSelectedMode('All');
-              }}
-              className="font-semibold text-[#1f6e58] hover:underline"
-            >
-              Reset filters
-            </button>
-          )}
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setSelectedSpec('All');
+                  setSelectedLanguage('All');
+                  setSelectedMode('All');
+                }}
+                className="font-semibold text-[#1f6e58] hover:underline"
+              >
+                Reset filters
+              </button>
+            )}
         </div>
 
         {filtered.length === 0 ? (

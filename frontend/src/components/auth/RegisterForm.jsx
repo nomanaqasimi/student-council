@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { User, Mail, ChevronRight, AlertCircle } from 'lucide-react';
 import { InputField } from '../common/InputField';
@@ -24,6 +24,16 @@ export const RegisterForm = () => {
 
   const [errors, setErrors] = useState({});
   const [authError, setAuthError] = useState('');
+  const [showColdStartHint, setShowColdStartHint] = useState(false);
+
+  useEffect(() => {
+    if (!isLoading) {
+      setShowColdStartHint(false);
+      return;
+    }
+    const timer = setTimeout(() => setShowColdStartHint(true), 3500);
+    return () => clearTimeout(timer);
+  }, [isLoading]);
 
   const validateForm = () => {
     const newErrors = {};
@@ -203,10 +213,15 @@ export const RegisterForm = () => {
       </div>
 
       {/* Submit */}
-      <div className="pt-0.5">
+      <div className="pt-0.5 space-y-2">
         <PrimaryButton type="submit" isLoading={isLoading}>
           Create {formData.role === 'counsellor' ? 'Counsellor' : 'Student'} Account
         </PrimaryButton>
+        {showColdStartHint && (
+          <p className="text-[11px] text-center text-slate-500">
+            Waking up server (free-tier cold start can take up to ~45s)...
+          </p>
+        )}
       </div>
 
       {/* OR Divider */}

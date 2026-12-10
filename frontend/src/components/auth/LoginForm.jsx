@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Mail, ChevronRight, AlertCircle } from 'lucide-react';
 import { InputField } from '../common/InputField';
@@ -20,6 +20,16 @@ export const LoginForm = () => {
 
   const [errors, setErrors] = useState({});
   const [authError, setAuthError] = useState('');
+  const [showColdStartHint, setShowColdStartHint] = useState(false);
+
+  useEffect(() => {
+    if (!isLoading) {
+      setShowColdStartHint(false);
+      return;
+    }
+    const timer = setTimeout(() => setShowColdStartHint(true), 3500);
+    return () => clearTimeout(timer);
+  }, [isLoading]);
 
   const routeByRole = (role) => {
     if (role === 'admin') return navigate('/admin');
@@ -126,10 +136,15 @@ export const LoginForm = () => {
       </div>
 
       {/* Continue CTA */}
-      <div className="pt-0.5">
+      <div className="pt-0.5 space-y-2">
         <PrimaryButton type="submit" isLoading={isLoading}>
           Continue
         </PrimaryButton>
+        {showColdStartHint && (
+          <p className="text-[11px] text-center text-slate-500">
+            Waking up server (free-tier cold start can take up to ~45s)...
+          </p>
+        )}
       </div>
 
       {/* OR Divider */}

@@ -1,5 +1,6 @@
 import React, { createContext, useState, useEffect } from 'react';
 import { authService } from '../services/authService';
+import { warmUpBackend } from '../services/api';
 import { usePortal } from '../hooks/usePortal';
 
 export const AuthContext = createContext(null);
@@ -22,6 +23,7 @@ export const AuthProvider = ({ children }) => {
     const activeToken = sessionStorage.getItem('auth_token');
     if (!activeToken) {
       setIsInitializing(false);
+      warmUpBackend();
       return;
     }
 
