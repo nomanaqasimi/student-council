@@ -11,7 +11,7 @@ export const SocialLoginButton = ({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`w-full inline-flex items-center justify-center gap-2.5 rounded-full border border-slate-300/90 bg-white py-2.5 px-5 text-sm font-medium text-slate-700 transition-all duration-150 hover:bg-slate-50 hover:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
+      className={`w-full inline-flex items-center justify-center gap-2.5 rounded-full border border-border bg-card py-2.5 px-5 text-sm font-medium text-foreground transition-all duration-150 hover:bg-background hover:border-muted/60 focus:outline-none focus:ring-2 focus:ring-border active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
     >
       <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
         <path

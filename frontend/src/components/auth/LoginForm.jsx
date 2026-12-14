@@ -129,7 +129,7 @@ export const LoginForm = () => {
           onClick={() =>
             alert('Password reset link feature will send via email once backend is connected.')
           }
-          className="text-xs font-semibold text-[#1f6e58] hover:text-[#174638] hover:underline focus:outline-none"
+          className="text-xs font-semibold text-[#1f6e58] dark:text-sage-400 hover:text-[#174638] dark:hover:text-sage-200 hover:underline focus:outline-none"
         >
           Forgot Password?
         </button>
@@ -141,7 +141,7 @@ export const LoginForm = () => {
           Continue
         </PrimaryButton>
         {showColdStartHint && (
-          <p className="text-[11px] text-center text-slate-500">
+          <p className="text-[11px] text-center text-muted">
             Waking up server (free-tier cold start can take up to ~45s)...
           </p>
         )}
@@ -149,8 +149,8 @@ export const LoginForm = () => {
 
       {/* OR Divider */}
       <div className="relative flex items-center justify-center py-0.5">
-        <div className="w-full border-t border-slate-200" />
-        <span className="bg-white px-3 text-[11px] font-medium uppercase tracking-wider text-slate-400 absolute">
+        <div className="w-full border-t border-border" />
+        <span className="bg-card px-3 text-[11px] font-medium uppercase tracking-wider text-muted absolute">
           OR
         </span>
       </div>
@@ -167,10 +167,10 @@ export const LoginForm = () => {
         <button
           type="button"
           onClick={() => navigate('/register')}
-          className="w-full inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300/90 bg-white py-2.5 px-5 text-sm font-medium text-slate-700 transition-all duration-150 hover:bg-slate-50 hover:border-slate-400 focus:outline-none"
+          className="w-full inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-card py-2.5 px-5 text-sm font-medium text-foreground transition-all duration-150 hover:bg-background hover:border-muted focus:outline-none"
         >
           <span>Create new account</span>
-          <ChevronRight className="w-4 h-4 text-slate-500" />
+          <ChevronRight className="w-4 h-4 text-muted" />
         </button>
       </div>
 

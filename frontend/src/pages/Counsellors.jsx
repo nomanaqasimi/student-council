@@ -58,36 +58,36 @@ export const Counsellors = () => {
   return (
     <MainLayout>
       {/* Header Banner */}
-      <section className="bg-[#f4e6dd] border-b border-stone-200/70 py-10">
+      <section className="bg-[#f4e6dd] dark:bg-card border-b border-border py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#1f6e58]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#1f6e58] dark:text-sage-400">
             Counsellor Directory
           </p>
-          <h1 className="mt-1.5 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#2f2f2f]">
+          <h1 className="mt-1.5 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground">
             Find the Right Campus Counsellor
           </h1>
-          <p className="mt-2 text-sm text-slate-600 max-w-2xl">
+          <p className="mt-2 text-sm text-muted max-w-2xl">
             Filter verified psychologists, academic advisors, and career mentors by concern
             area, preferred language, and session format.
           </p>
 
           {/* Filter Bar */}
-          <div className="mt-6 bg-white p-4 rounded-2xl border border-stone-200/80 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="mt-6 bg-card p-4 rounded-2xl border border-border shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="relative">
-              <Search className="w-4 h-4 text-[#1f6e58] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#1f6e58] dark:text-sage-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search name or expertise..."
-                className="w-full rounded-xl border border-stone-200 pl-10 pr-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:border-[#1f6e58]"
+                className="w-full rounded-xl border border-border bg-background pl-10 pr-3.5 py-2 text-sm text-foreground placeholder:text-muted focus:outline-none focus:border-[#1f6e58]"
               />
             </div>
 
             <select
               value={selectedSpec}
               onChange={(e) => setSelectedSpec(e.target.value)}
-              className="rounded-xl border border-stone-200 px-3.5 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-[#1f6e58]"
+              className="rounded-xl border border-border px-3.5 py-2 text-sm text-foreground bg-card focus:outline-none focus:border-[#1f6e58]"
             >
               <option value="All">All Specializations</option>
               {CONCERN_CATEGORIES.map((c) => (
@@ -100,7 +100,7 @@ export const Counsellors = () => {
             <select
               value={selectedLanguage}
               onChange={(e) => setSelectedLanguage(e.target.value)}
-              className="rounded-xl border border-stone-200 px-3.5 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-[#1f6e58]"
+              className="rounded-xl border border-border px-3.5 py-2 text-sm text-foreground bg-card focus:outline-none focus:border-[#1f6e58]"
             >
               {allLanguages.map((lang) => (
                 <option key={lang} value={lang}>
@@ -112,7 +112,7 @@ export const Counsellors = () => {
             <select
               value={selectedMode}
               onChange={(e) => setSelectedMode(e.target.value)}
-              className="rounded-xl border border-stone-200 px-3.5 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-[#1f6e58]"
+              className="rounded-xl border border-border px-3.5 py-2 text-sm text-foreground bg-card focus:outline-none focus:border-[#1f6e58]"
             >
               <option value="All">Online &amp; In-Person</option>
               <option value="Online">Online Video</option>
@@ -125,26 +125,26 @@ export const Counsellors = () => {
       {/* Results Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {directoryError && (
-          <div className="mb-5 px-4 py-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center justify-between gap-3">
+          <div className="mb-5 px-4 py-3 rounded-xl bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700/50 text-xs text-amber-900 dark:text-amber-200 flex items-center justify-between gap-3">
             <span>{directoryError} Showing cached sample counsellors.</span>
             <button
               type="button"
               onClick={refreshCounsellors}
-              className="font-semibold text-[#1f6e58] hover:underline shrink-0"
+              className="font-semibold text-[#1f6e58] dark:text-sage-400 hover:underline shrink-0"
             >
               Retry
             </button>
           </div>
         )}
 
-        <div className="flex items-center justify-between mb-6 text-xs sm:text-sm text-slate-600">
+        <div className="flex items-center justify-between mb-6 text-xs sm:text-sm text-muted">
           <span className="inline-flex items-center gap-1.5 font-medium">
-            <SlidersHorizontal className="w-4 h-4 text-[#1f6e58]" />
+            <SlidersHorizontal className="w-4 h-4 text-[#1f6e58] dark:text-sage-400" />
             {isLoadingDirectory ? (
               <span>Syncing counsellors from server...</span>
             ) : (
               <>
-                Showing <strong>{filtered.length}</strong> available counsellor(s)
+                Showing <strong className="text-foreground">{filtered.length}</strong> available counsellor(s)
               </>
             )}
           </span>
@@ -161,7 +161,7 @@ export const Counsellors = () => {
                   setSelectedLanguage('All');
                   setSelectedMode('All');
                 }}
-                className="font-semibold text-[#1f6e58] hover:underline"
+                className="font-semibold text-[#1f6e58] dark:text-sage-400 hover:underline"
               >
                 Reset filters
               </button>
@@ -169,11 +169,11 @@ export const Counsellors = () => {
         </div>
 
         {filtered.length === 0 ? (
-          <div className="bg-white rounded-3xl border border-stone-200 p-12 text-center space-y-2">
-            <p className="text-base font-bold text-slate-800">
+          <div className="bg-card rounded-3xl border border-border p-12 text-center space-y-2">
+            <p className="text-base font-bold text-foreground">
               No counsellors match those filters
             </p>
-            <p className="text-xs sm:text-sm text-slate-500">
+            <p className="text-xs sm:text-sm text-muted">
               Try clearing your specialization or language filter to view more experts.
             </p>
           </div>

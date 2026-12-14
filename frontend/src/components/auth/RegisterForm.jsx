@@ -179,7 +179,7 @@ export const RegisterForm = () => {
           checked={formData.agreeTerms}
           onChange={handleChange}
           label={
-            <span className="text-[11px] sm:text-xs text-slate-600">
+            <span className="text-[11px] sm:text-xs text-muted">
               I agree to the{' '}
               <a
                 href="#terms"
@@ -187,7 +187,7 @@ export const RegisterForm = () => {
                   e.preventDefault();
                   alert('Terms of Service: Counselling records are strictly confidential.');
                 }}
-                className="font-semibold text-[#1f6e58] hover:underline"
+                className="font-semibold text-[#1f6e58] dark:text-sage-400 hover:underline"
               >
                 Terms of Service
               </a>{' '}
@@ -198,7 +198,7 @@ export const RegisterForm = () => {
                   e.preventDefault();
                   alert('Privacy Policy: Protected under institutional wellness privacy standards.');
                 }}
-                className="font-semibold text-[#1f6e58] hover:underline"
+                className="font-semibold text-[#1f6e58] dark:text-sage-400 hover:underline"
               >
                 Privacy Policy
               </a>
@@ -218,7 +218,7 @@ export const RegisterForm = () => {
           Create {formData.role === 'counsellor' ? 'Counsellor' : 'Student'} Account
         </PrimaryButton>
         {showColdStartHint && (
-          <p className="text-[11px] text-center text-slate-500">
+          <p className="text-[11px] text-center text-muted">
             Waking up server (free-tier cold start can take up to ~45s)...
           </p>
         )}
@@ -226,8 +226,8 @@ export const RegisterForm = () => {
 
       {/* OR Divider */}
       <div className="relative flex items-center justify-center py-0.5">
-        <div className="w-full border-t border-slate-200" />
-        <span className="bg-white px-3 text-[11px] font-medium uppercase tracking-wider text-slate-400 absolute">
+        <div className="w-full border-t border-border" />
+        <span className="bg-card px-3 text-[11px] font-medium uppercase tracking-wider text-muted absolute">
           OR
         </span>
       </div>
@@ -244,10 +244,10 @@ export const RegisterForm = () => {
         <button
           type="button"
           onClick={() => navigate('/login')}
-          className="w-full inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300/90 bg-white py-2.5 px-5 text-sm font-medium text-slate-700 transition-all duration-150 hover:bg-slate-50 hover:border-slate-400 focus:outline-none"
+          className="w-full inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-card py-2.5 px-5 text-sm font-medium text-foreground transition-all duration-150 hover:bg-background hover:border-muted focus:outline-none"
         >
           <span>Already have an account? Login</span>
-          <ChevronRight className="w-4 h-4 text-slate-500" />
+          <ChevronRight className="w-4 h-4 text-muted" />
         </button>
       </div>
     </form>

@@ -8,7 +8,23 @@
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 }
+:root {
+  --background: #fbf7f4;
+  --foreground: #1e293b;
+  --card: #ffffff;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --text: #1e293b;
+}
 
+.dark {
+  --background: #111c19;
+  --foreground: #f1f5f9;
+  --card: #1c2b26;
+  --muted: #a1b5ac;
+  --border: #34473e;
+  --text:#f2faf8;
+}
 /* Subtle custom scrollbar for small-height viewports if needed inside the white panel */
 .panel-scroll::-webkit-scrollbar {
   width: 5px;

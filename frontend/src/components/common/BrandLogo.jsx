@@ -31,7 +31,7 @@ export const BrandLogo = ({ size = 'md', to = '/', className = '' }) => {
         campuswell
       </span>
       <span
-        className={`${sizes.tagline} font-semibold uppercase tracking-[0.14em] text-slate-600 mt-1`}
+        className={`${sizes.tagline} font-semibold uppercase tracking-[0.14em] text-muted mt-1`}
       >
         Your Student Guidance Partner
       </span>

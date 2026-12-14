@@ -151,9 +151,9 @@ export const CounsellorDashboard = () => {
 
       {/* TAB 1: MANAGE REQUESTS */}
       {activeTab === 'requests' && (
-        <div className="bg-white rounded-2xl border border-stone-200/80 shadow-xs overflow-hidden">
-          <div className="p-5 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h2 className="text-base font-bold text-[#2f2f2f]">
+        <div className="bg-card rounded-2xl border border-border shadow-xs overflow-hidden">
+          <div className="p-5 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 className="text-base font-bold text-foreground">
               Student Session Requests
             </h2>
 
@@ -166,7 +166,7 @@ export const CounsellorDashboard = () => {
                   className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
                     statusFilter === status
                       ? 'bg-[#1f6e58] text-white'
-                      : 'bg-stone-100 text-slate-600 hover:bg-stone-200'
+                      : 'bg-background text-muted hover:text-foreground border border-border'
                   }`}
                 >
                   {status}
@@ -175,40 +175,40 @@ export const CounsellorDashboard = () => {
             </div>
           </div>
 
-          <div className="px-5 py-3 bg-amber-50/70 border-b border-amber-200/70 text-xs text-amber-900">
+          <div className="px-5 py-3 bg-amber-50/70 dark:bg-amber-900/25 border-b border-amber-200/70 dark:border-amber-700/40 text-xs text-amber-900 dark:text-amber-200">
             Session approval actions are currently disabled until appointment backend integration is complete. All incoming requests remain <strong>Pending</strong>.
           </div>
 
           {filteredRequests.length === 0 ? (
-            <div className="p-10 text-center text-sm text-slate-500">
+            <div className="p-10 text-center text-sm text-muted">
               No appointment requests under &ldquo;{statusFilter}&rdquo;.
             </div>
           ) : (
-            <div className="divide-y divide-stone-100">
+            <div className="divide-y divide-border">
               {filteredRequests.map((apt) => (
                 <div
                   key={apt.id}
-                  className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-[#faf6f3]/50 transition-colors"
+                  className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-background/60 transition-colors"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center flex-wrap gap-2.5">
-                      <span className="text-sm font-bold text-[#2f2f2f]">
+                      <span className="text-sm font-bold text-foreground">
                         {apt.studentName}
                       </span>
                       <StatusBadge status={apt.status} />
-                      <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#f1f7f5] text-[#174638] font-medium">
+                      <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#f1f7f5] dark:bg-sage-800/40 text-[#174638] dark:text-sage-200 font-medium">
                         {apt.concern}
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-500">
-                      {apt.studentDepartment} • <strong>{apt.date}</strong> at{' '}
-                      <strong>{apt.timeSlot}</strong> • {apt.mode}
+                    <p className="text-xs text-muted">
+                      {apt.studentDepartment} • <strong className="text-foreground">{apt.date}</strong> at{' '}
+                      <strong className="text-foreground">{apt.timeSlot}</strong> • {apt.mode}
                     </p>
 
                     {apt.notes && (
-                      <p className="text-xs text-slate-600 bg-stone-50 px-3 py-2 rounded-lg border border-stone-200/60">
-                        <strong>Student Note:</strong> {apt.notes}
+                      <p className="text-xs text-muted bg-background px-3 py-2 rounded-lg border border-border">
+                        <strong className="text-foreground">Student Note:</strong> {apt.notes}
                       </p>
                     )}
                   </div>
@@ -220,7 +220,7 @@ export const CounsellorDashboard = () => {
                           type="button"
                           disabled
                           title="Approval disabled until appointment backend is integrated"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-200 text-slate-500 text-xs font-semibold cursor-not-allowed"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-background border border-border text-muted text-xs font-semibold cursor-not-allowed opacity-70"
                         >
                           <Check className="w-3.5 h-3.5" />
                           <span>Approve</span>
@@ -229,7 +229,7 @@ export const CounsellorDashboard = () => {
                           type="button"
                           disabled
                           title="Action disabled until appointment backend is integrated"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-200 text-xs font-semibold text-slate-400 cursor-not-allowed"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border text-xs font-semibold text-muted cursor-not-allowed opacity-70"
                         >
                           <XCircle className="w-3.5 h-3.5" />
                           <span>Decline</span>
@@ -243,7 +243,7 @@ export const CounsellorDashboard = () => {
                           type="button"
                           disabled
                           title="Action disabled until appointment backend is integrated"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-200 text-slate-500 text-xs font-bold uppercase tracking-wider cursor-not-allowed"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-background border border-border text-muted text-xs font-bold uppercase tracking-wider cursor-not-allowed opacity-70"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>Mark Completed</span>
@@ -260,12 +260,12 @@ export const CounsellorDashboard = () => {
 
       {/* TAB 2: STUDENT FEEDBACK & RATINGS */}
       {activeTab === 'feedback' && (
-        <div className="bg-white rounded-2xl border border-stone-200/80 shadow-xs p-6 space-y-4">
-          <h2 className="text-base font-bold text-[#2f2f2f]">
+        <div className="bg-card rounded-2xl border border-border shadow-xs p-6 space-y-4">
+          <h2 className="text-base font-bold text-foreground">
             Student Feedback &amp; Session Ratings ({reviews.length})
           </h2>
           {reviews.length === 0 ? (
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-muted">
               No feedback submitted yet. Once sessions are marked Completed, students can
               submit reviews.
             </p>
@@ -274,21 +274,21 @@ export const CounsellorDashboard = () => {
               {reviews.map((item) => (
                 <div
                   key={item.id}
-                  className="p-4 rounded-2xl bg-[#faf6f3] border border-stone-200/70 space-y-2"
+                  className="p-4 rounded-2xl bg-background border border-border space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#2f2f2f]">
+                    <span className="text-xs font-bold text-foreground">
                       {item.studentName} • {item.concern}
                     </span>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700/50 text-amber-800 dark:text-amber-300 text-xs font-bold">
                       <Star className="w-3 h-3 fill-amber-400 text-amber-500" />
                       {item.feedback.rating}.0
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
                     &ldquo;{item.feedback.comment}&rdquo;
                   </p>
-                  <p className="text-[11px] text-slate-400">Session date: {item.date}</p>
+                  <p className="text-[11px] text-muted/80">Session date: {item.date}</p>
                 </div>
               ))}
             </div>
@@ -298,20 +298,20 @@ export const CounsellorDashboard = () => {
 
       {/* TAB 3: COUNSELLOR PROFILE & SPECIALIZATION */}
       {activeTab === 'profile' && (
-        <div className="bg-white rounded-2xl border border-stone-200/80 shadow-xs p-6 sm:p-8 max-w-3xl">
+        <div className="bg-card rounded-2xl border border-border shadow-xs p-6 sm:p-8 max-w-3xl">
           <div className="mb-6">
-            <h2 className="text-lg font-extrabold text-[#2f2f2f]">
+            <h2 className="text-lg font-extrabold text-foreground">
               Counsellor Profile &amp; Specialization
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+            <p className="text-xs sm:text-sm text-muted mt-0.5">
               Update your credentials, specializations, and available slots visible to
               students in the directory.
             </p>
           </div>
 
           {savedBanner && (
-            <div className="mb-5 p-3 rounded-xl bg-[#f1f7f5] border border-[#bfdacf] text-[#174638] text-xs font-semibold flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#1f6e58]" />
+            <div className="mb-5 p-3 rounded-xl bg-[#f1f7f5] dark:bg-sage-800/40 border border-[#bfdacf] dark:border-sage-700 text-[#174638] dark:text-sage-200 text-xs font-semibold flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#1f6e58] dark:text-sage-400" />
               <span>Counsellor profile and specializations updated.</span>
             </div>
           )}
@@ -319,7 +319,7 @@ export const CounsellorDashboard = () => {
           <form onSubmit={handleSaveProfile} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-foreground mb-1">
                   Display Name
                 </label>
                 <input
@@ -328,12 +328,12 @@ export const CounsellorDashboard = () => {
                   onChange={(e) =>
                     setProfileForm({ ...profileForm, fullName: e.target.value })
                   }
-                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1f6e58]"
+                  className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#1f6e58]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-foreground mb-1">
                   Professional Title
                 </label>
                 <input
@@ -342,12 +342,12 @@ export const CounsellorDashboard = () => {
                   onChange={(e) =>
                     setProfileForm({ ...profileForm, title: e.target.value })
                   }
-                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1f6e58]"
+                  className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#1f6e58]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-foreground mb-1">
                   Qualifications
                 </label>
                 <input
@@ -356,12 +356,12 @@ export const CounsellorDashboard = () => {
                   onChange={(e) =>
                     setProfileForm({ ...profileForm, qualifications: e.target.value })
                   }
-                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1f6e58]"
+                  className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#1f6e58]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-foreground mb-1">
                   Years of Experience
                 </label>
                 <input
@@ -371,13 +371,13 @@ export const CounsellorDashboard = () => {
                   onChange={(e) =>
                     setProfileForm({ ...profileForm, experienceYears: e.target.value })
                   }
-                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1f6e58]"
+                  className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#1f6e58]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-2">
+              <label className="block text-xs font-semibold text-foreground mb-2">
                 Areas of Specialization
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -390,8 +390,8 @@ export const CounsellorDashboard = () => {
                       onClick={() => toggleSpec(cat.label)}
                       className={`px-3.5 py-2 rounded-xl border text-xs font-semibold text-left transition-colors ${
                         checked
-                          ? 'bg-[#f1f7f5] border-[#1f6e58] text-[#174638]'
-                          : 'bg-white border-stone-200 text-slate-600'
+                          ? 'bg-[#f1f7f5] dark:bg-sage-800/40 border-[#1f6e58] text-[#174638] dark:text-sage-200'
+                          : 'bg-background border-border text-muted hover:text-foreground'
                       }`}
                     >
                       {cat.label}
@@ -403,7 +403,7 @@ export const CounsellorDashboard = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-foreground mb-1">
                   Languages (comma-separated)
                 </label>
                 <input
@@ -412,12 +412,12 @@ export const CounsellorDashboard = () => {
                   onChange={(e) =>
                     setProfileForm({ ...profileForm, languages: e.target.value })
                   }
-                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1f6e58]"
+                  className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#1f6e58]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-foreground mb-1">
                   Available Time Slots (comma-separated)
                 </label>
                 <input
@@ -426,13 +426,13 @@ export const CounsellorDashboard = () => {
                   onChange={(e) =>
                     setProfileForm({ ...profileForm, availableSlots: e.target.value })
                   }
-                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1f6e58]"
+                  className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#1f6e58]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-foreground mb-1">
                 Counsellor Bio
               </label>
               <textarea
@@ -441,7 +441,7 @@ export const CounsellorDashboard = () => {
                 onChange={(e) =>
                   setProfileForm({ ...profileForm, bio: e.target.value })
                 }
-                className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1f6e58]"
+                className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#1f6e58]"
               />
             </div>
 

@@ -21,7 +21,7 @@ export const InputField = ({
       {label && (
         <label
           htmlFor={id || name}
-          className="block text-xs font-medium text-slate-600 mb-1"
+          className="block text-xs font-medium text-muted mb-1"
         >
           {label}
           {required && <span className="ml-0.5 text-[#eb6c44]">*</span>}
@@ -38,17 +38,17 @@ export const InputField = ({
           disabled={disabled}
           placeholder={placeholder}
           autoComplete={autoComplete}
-          className={`block w-full rounded-lg border bg-white py-2.5 pl-3.5 text-sm text-slate-800 placeholder:text-slate-400 transition-all duration-150 focus:outline-none focus:ring-2 disabled:bg-slate-50 disabled:cursor-not-allowed ${
+          className={`block w-full rounded-lg border bg-card py-2.5 pl-3.5 text-sm text-foreground placeholder:text-muted/70 transition-all duration-150 focus:outline-none focus:ring-2 disabled:opacity-60 disabled:cursor-not-allowed ${
             Icon ? 'pr-10' : 'pr-3.5'
           } ${
             error
               ? 'border-red-400 focus:border-red-500 focus:ring-red-500/15'
-              : 'border-slate-300/90 hover:border-slate-400 focus:border-[#2d6a56] focus:ring-[#2d6a56]/15'
+              : 'border-border hover:border-muted/60 focus:border-[#2d6a56] focus:ring-[#2d6a56]/15'
           }`}
         />
 
         {Icon && (
-          <div className="pointer-events-none absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#1f6e58]">
+          <div className="pointer-events-none absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#1f6e58] dark:text-sage-400">
             <Icon className="w-4 h-4 stroke-[2.2]" />
           </div>
         )}

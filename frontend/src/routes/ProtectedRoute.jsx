@@ -7,7 +7,7 @@ export const ProtectedRoute = ({ allowedRoles = [], children }) => {
 
   if (isInitializing) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#faf6f3] text-sm font-medium text-slate-600">
+      <div className="min-h-screen flex items-center justify-center bg-background text-sm font-medium text-muted">
         Verifying session...
       </div>
     );

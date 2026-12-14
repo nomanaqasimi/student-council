@@ -11,7 +11,7 @@ export const CounsellorCard = ({ counsellor, onBook, onViewProfile }) => {
     .toUpperCase();
 
   return (
-    <div className="bg-white rounded-2xl border border-stone-200/80 p-5 sm:p-6 shadow-xs hover:shadow-md hover:border-[#bfdacf] transition-all duration-200 flex flex-col justify-between">
+    <div className="bg-card rounded-2xl border border-border p-5 sm:p-6 shadow-xs hover:shadow-md hover:border-[#bfdacf] dark:hover:border-sage-700 transition-all duration-200 flex flex-col justify-between">
       <div>
         {/* Top Header */}
         <div className="flex items-start gap-4">
@@ -21,39 +21,39 @@ export const CounsellorCard = ({ counsellor, onBook, onViewProfile }) => {
 
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <h3 className="text-base font-bold text-[#2f2f2f] truncate">
+              <h3 className="text-base font-bold text-foreground truncate">
                 {counsellor.fullName}
               </h3>
               {counsellor.isVerified && (
                 <BadgeCheck
-                  className="w-4 h-4 text-[#1f6e58] shrink-0"
+                  className="w-4 h-4 text-[#1f6e58] dark:text-sage-400 shrink-0"
                   title="Verified Campus Counsellor"
                 />
               )}
             </div>
-            <p className="text-xs font-medium text-[#1f6e58] mt-0.5">
+            <p className="text-xs font-medium text-[#1f6e58] dark:text-sage-400 mt-0.5">
               {counsellor.title}
             </p>
-            <p className="text-[11px] text-slate-500 mt-0.5 truncate">
+            <p className="text-[11px] text-muted mt-0.5 truncate">
               {counsellor.qualifications} • {counsellor.experienceYears} yrs exp.
             </p>
           </div>
         </div>
 
         {/* Rating & Languages */}
-        <div className="mt-4 flex items-center flex-wrap gap-3 text-xs text-slate-600">
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 font-semibold border border-amber-200/70">
+        <div className="mt-4 flex items-center flex-wrap gap-3 text-xs text-muted">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 font-semibold border border-amber-200/70 dark:border-amber-700/50">
             <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
             {counsellor.rating} ({counsellor.reviewCount})
           </span>
-          <span className="inline-flex items-center gap-1 text-slate-500">
-            <Globe className="w-3.5 h-3.5 text-[#1f6e58]" />
+          <span className="inline-flex items-center gap-1 text-muted">
+            <Globe className="w-3.5 h-3.5 text-[#1f6e58] dark:text-sage-400" />
             {counsellor.languages.join(', ')}
           </span>
         </div>
 
         {/* Bio */}
-        <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
+        <p className="mt-3 text-xs sm:text-sm text-muted leading-relaxed line-clamp-2">
           {counsellor.bio}
         </p>
 
@@ -62,7 +62,7 @@ export const CounsellorCard = ({ counsellor, onBook, onViewProfile }) => {
           {counsellor.specializations.map((spec) => (
             <span
               key={spec}
-              className="px-2.5 py-1 rounded-full bg-[#f1f7f5] text-[#174638] text-[11px] font-medium border border-[#dfede8]"
+              className="px-2.5 py-1 rounded-full bg-[#f1f7f5] dark:bg-sage-800/40 text-[#174638] dark:text-sage-200 text-[11px] font-medium border border-[#dfede8] dark:border-sage-700"
             >
               {spec}
             </span>
@@ -71,9 +71,9 @@ export const CounsellorCard = ({ counsellor, onBook, onViewProfile }) => {
       </div>
 
       {/* Footer Actions */}
-      <div className="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between gap-2.5">
-        <div className="flex items-center gap-1 text-[11px] text-slate-500">
-          <Video className="w-3.5 h-3.5 text-[#1f6e58]" />
+      <div className="mt-5 pt-4 border-t border-border flex items-center justify-between gap-2.5">
+        <div className="flex items-center gap-1 text-[11px] text-muted">
+          <Video className="w-3.5 h-3.5 text-[#1f6e58] dark:text-sage-400" />
           <span className="truncate">{counsellor.sessionModes[0]}</span>
         </div>
 
@@ -82,7 +82,7 @@ export const CounsellorCard = ({ counsellor, onBook, onViewProfile }) => {
             <button
               type="button"
               onClick={() => onViewProfile(counsellor)}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded-full border border-stone-200 text-xs font-semibold text-slate-700 hover:bg-stone-50 transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-full border border-border text-xs font-semibold text-foreground hover:bg-background transition-colors"
             >
               <Eye className="w-3.5 h-3.5" />
               <span>Profile</span>

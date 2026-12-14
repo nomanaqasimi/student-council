@@ -25,10 +25,10 @@ export const RoleSelector = ({ selectedRole = 'student', onSelectRole }) => {
   return (
     <div className="w-full space-y-1.5">
       <div className="flex items-center justify-between">
-        <label className="block text-xs font-medium text-slate-600">
+        <label className="block text-xs font-medium text-muted">
           Join as <span className="text-[#eb6c44]">*</span>
         </label>
-        <span className="text-[11px] text-slate-400">Student or Counsellor</span>
+        <span className="text-[11px] text-muted">Student or Counsellor</span>
       </div>
 
       <div className="grid grid-cols-2 gap-2.5">
@@ -44,15 +44,15 @@ export const RoleSelector = ({ selectedRole = 'student', onSelectRole }) => {
               aria-pressed={isSelected}
               className={`relative flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#2d6a56]/20 ${
                 isSelected
-                  ? 'border-[#2d6a56] bg-[#f1f7f5] text-[#174638] shadow-xs'
-                  : 'border-slate-300/80 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50/70'
+                  ? 'border-[#2d6a56] bg-[#f1f7f5] dark:bg-sage-800/40 text-[#174638] dark:text-[var(--text)] shadow-xs'
+                  : 'border-border bg-card text-foreground hover:border-muted hover:bg-background'
               }`}
             >
               <div
                 className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
                   isSelected
                     ? 'bg-[#2d6a56] text-white'
-                    : 'bg-slate-100 text-slate-500'
+                    : 'bg-background text-muted'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -62,7 +62,7 @@ export const RoleSelector = ({ selectedRole = 'student', onSelectRole }) => {
                 <div className="text-xs font-bold leading-tight truncate">
                   {role.title}
                 </div>
-                <div className="text-[10px] text-slate-500 truncate mt-0.5">
+                <div className="text-[10px] text-muted truncate mt-0.5">
                   {role.subtitle}
                 </div>
               </div>

@@ -5,15 +5,15 @@ import { BrandLogo } from '../components/common/BrandLogo';
 
 export const NotFound = () => {
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center p-6 bg-[#f4e6dd] text-center">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center p-6 bg-background text-foreground text-center">
       <div className="mb-8">
         <BrandLogo size="lg" />
       </div>
 
-      <div className="w-full max-w-md bg-white p-8 rounded-2xl border border-slate-200/70 shadow-xl shadow-stone-900/5">
-        <h1 className="text-4xl font-extrabold text-[#2f2f2f] tracking-tight mb-2">404</h1>
-        <h2 className="text-lg font-semibold text-slate-800 mb-2">Page Not Found</h2>
-        <p className="text-xs sm:text-sm text-slate-500 mb-6">
+      <div className="w-full max-w-md bg-card p-8 rounded-2xl border border-border shadow-xl shadow-stone-900/10">
+        <h1 className="text-4xl font-extrabold text-foreground tracking-tight mb-2">404</h1>
+        <h2 className="text-lg font-semibold text-foreground mb-2">Page Not Found</h2>
+        <p className="text-xs sm:text-sm text-muted mb-6">
           The page you are looking for doesn&apos;t exist or has been moved.
         </p>
 

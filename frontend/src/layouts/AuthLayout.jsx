@@ -5,7 +5,7 @@ import counsellingLogInImg from '../assets/login-register.png';
 
 export const AuthLayout = ({ title, subtitle, children }) => {
   return (
-    <div className="relative w-full min-h-screen lg:h-screen lg:overflow-hidden bg-[#f4e6dd] flex flex-col lg:flex-row">
+    <div className="relative w-full min-h-screen lg:h-screen lg:overflow-hidden bg-background text-foreground flex flex-col lg:flex-row">
       {/* Full-bleed background scene on desktop */}
       <div className="hidden lg:block absolute inset-0 z-0 pointer-events-none select-none">
         <img
@@ -47,10 +47,10 @@ export const AuthLayout = ({ title, subtitle, children }) => {
           <BrandLogo size="md" />
 
           <div className="mt-8 sm:mt-10 lg:mt-12 space-y-3">
-            <h1 className="text-2xl sm:text-3xl lg:text-[38px] font-extrabold text-[#2f2f2f] tracking-tight leading-tight">
+            <h1 className="text-2xl sm:text-3xl lg:text-[38px] font-extrabold text-foreground lg:text-[#2f2f2f] tracking-tight leading-tight">
               Welcome to CampusWell!
             </h1>
-            <p className="text-sm sm:text-[15px] text-[#4c4c4c] leading-relaxed max-w-md font-medium">
+            <p className="text-sm sm:text-[15px] text-muted lg:text-[#4c4c4c] leading-relaxed max-w-md font-medium">
               You don&apos;t have to take the first step towards your mental well-being alone.
               Create an account and start your student guidance journey with us, today.
             </p>
@@ -58,7 +58,7 @@ export const AuthLayout = ({ title, subtitle, children }) => {
         </div>
 
         {/* Mobile/Tablet compact room preview strip */}
-        <div className="mt-6 lg:hidden rounded-2xl overflow-hidden h-36 sm:h-48 border border-white/60 shadow-xs">
+        <div className="mt-6 lg:hidden rounded-2xl overflow-hidden h-36 sm:h-48 border border-border shadow-xs">
           <img
             src={counsellingLogInImg}
             alt="Calm student counselling room"
@@ -67,16 +67,16 @@ export const AuthLayout = ({ title, subtitle, children }) => {
         </div>
       </section>
 
-      {/* RIGHT / WHITE PANEL (Full 100vh on desktop with clean subtle right margin) */}
-      <aside className="relative z-20 w-full lg:w-[450px] xl:w-[490px] lg:h-screen bg-white lg:mr-10 xl:mr-16 shadow-2xl shadow-stone-900/5 flex flex-col lg:overflow-y-auto panel-scroll">
+      {/* RIGHT / FORM PANEL (Full 100vh on desktop with clean subtle right margin) */}
+      <aside className="relative z-20 w-full lg:w-[450px] xl:w-[490px] lg:h-screen bg-card text-foreground border-l border-border lg:mr-10 xl:mr-16 shadow-2xl shadow-stone-900/10 flex flex-col lg:overflow-y-auto panel-scroll">
         <div className="w-full max-w-[390px] mx-auto my-auto px-6 sm:px-8 py-8 lg:py-6">
           {/* Form Header */}
           <div className="mb-5">
-            <h2 className="text-xl sm:text-[22px] font-bold text-[#2f2f2f] tracking-tight">
+            <h2 className="text-xl sm:text-[22px] font-bold text-foreground tracking-tight">
               {title}
             </h2>
             {subtitle && (
-              <p className="mt-1 text-xs sm:text-[13px] text-slate-500 leading-relaxed">
+              <p className="mt-1 text-xs sm:text-[13px] text-muted leading-relaxed">
                 {subtitle}
               </p>
             )}

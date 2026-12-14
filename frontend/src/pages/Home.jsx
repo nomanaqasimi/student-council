@@ -44,21 +44,21 @@ export const Home = () => {
   return (
     <MainLayout>
       {/* 1. AMAHA-INSPIRED CALM HERO SECTION */}
-      <section className="bg-[#f4e6dd] border-b border-stone-200/70">
+      <section className="bg-[#f4e6dd] dark:bg-card border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-stone-200 text-[#1f6e58] text-xs font-semibold">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-card border border-border text-[#1f6e58] dark:text-sage-400 text-xs font-semibold">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Confidential Campus Mental Health &amp; Career Support</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#2f2f2f] tracking-tight leading-[1.15]">
+              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-foreground tracking-tight leading-[1.15]">
                 Feel Better. Learn Better. <br />
-                <span className="text-[#1f6e58]">Grow With Guidance.</span>
+                <span className="text-[#1f6e58] dark:text-sage-400">Grow With Guidance.</span>
               </h1>
 
-              <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed max-w-xl">
+              <p className="text-sm sm:text-base text-muted leading-relaxed max-w-xl">
                 Connect one-on-one with certified college counsellors to navigate academic
                 pressure, career decisions, and personal well-being in a safe, stigma-free
                 environment.
@@ -75,17 +75,17 @@ export const Home = () => {
                 </button>
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-stone-50 text-[#2f2f2f] text-xs sm:text-sm font-semibold border border-stone-300 transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-card hover:bg-background text-foreground text-xs sm:text-sm font-semibold border border-border transition-colors"
                 >
                   <span>Sign In / Register</span>
-                  <ArrowRight className="w-4 h-4 text-[#1f6e58]" />
+                  <ArrowRight className="w-4 h-4 text-[#1f6e58] dark:text-sage-400" />
                 </Link>
               </div>
 
               {/* Trust Indicators */}
-              <div className="pt-3 flex flex-wrap items-center gap-6 text-xs text-slate-600">
+              <div className="pt-3 flex flex-wrap items-center gap-6 text-xs text-muted">
                 <div className="flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-[#1f6e58]" />
+                  <ShieldCheck className="w-4 h-4 text-[#1f6e58] dark:text-sage-400" />
                   <span className="font-semibold">100% Confidential</span>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -93,7 +93,7 @@ export const Home = () => {
                   <span className="font-semibold">4.9/5 Student Satisfaction</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#1f6e58]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#1f6e58] dark:text-sage-400" />
                   <span className="font-semibold">Verified Campus Experts</span>
                 </div>
               </div>
@@ -116,13 +116,13 @@ export const Home = () => {
       {/* 2. CARE TRIAGE SECTION ("What brings you here today?") */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#1f6e58]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#1f6e58] dark:text-sage-400">
             Personalized Support Pathways
           </p>
-          <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#2f2f2f] tracking-tight">
+          <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
             What brings you here today?
           </h2>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-muted">
             Select an area to discover campus counsellors specialized in helping students
             through similar challenges.
           </p>
@@ -140,20 +140,20 @@ export const Home = () => {
                   setSelectedConcern(isSelected ? 'All' : item.label)
                 }
                 className={`p-5 rounded-2xl border text-left transition-all duration-200 ${isSelected
-                    ? 'bg-[#f1f7f5] border-[#1f6e58] shadow-sm ring-2 ring-[#1f6e58]/15'
-                    : 'bg-white border-stone-200/80 hover:border-[#bfdacf] hover:shadow-xs'
+                    ? 'bg-[#f1f7f5] dark:bg-sage-800/40 border-[#1f6e58] shadow-sm ring-2 ring-[#1f6e58]/15'
+                    : 'bg-card border-border hover:border-[#bfdacf] dark:hover:border-sage-700 hover:shadow-xs'
                   }`}
               >
                 <div
                   className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 ${isSelected
                       ? 'bg-[#1f6e58] text-white'
-                      : 'bg-[#f4e6dd] text-[#eb6c44]'
+                      : 'bg-[#f4e6dd] dark:bg-coral-500/20 text-[#eb6c44] dark:text-orange-300'
                     }`}
                 >
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-sm font-bold text-[#2f2f2f]">{item.label}</h3>
-                <p className="mt-1.5 text-xs text-slate-500 leading-relaxed">
+                <h3 className="text-sm font-bold text-foreground">{item.label}</h3>
+                <p className="mt-1.5 text-xs text-muted leading-relaxed">
                   {item.description}
                 </p>
               </button>
@@ -163,14 +163,14 @@ export const Home = () => {
       </section>
 
       {/* 3. FEATURED COUNSELLORS SECTION */}
-      <section className="bg-white border-y border-stone-200/70 py-14">
+      <section className="bg-card border-y border-border py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#1f6e58]">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#1f6e58] dark:text-sage-400">
                 Certified Campus Experts
               </p>
-              <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold text-[#2f2f2f] tracking-tight">
+              <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
                 {selectedConcern === 'All'
                   ? 'Meet Our Counsellors'
                   : `Specialists in ${selectedConcern}`}
@@ -182,14 +182,14 @@ export const Home = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedConcern('All')}
-                  className="text-xs font-semibold text-[#1f6e58] hover:underline"
+                  className="text-xs font-semibold text-[#1f6e58] dark:text-sage-400 hover:underline"
                 >
                   Clear filter
                 </button>
               )}
               <Link
                 to="/counsellors"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-300 text-xs font-semibold text-slate-700 hover:bg-stone-50"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-border text-xs font-semibold text-foreground hover:bg-background"
               >
                 <span>View All Counsellors</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -212,12 +212,12 @@ export const Home = () => {
 
       {/* 4. HOW IT WORKS (3 STEPS) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="bg-[#f4e6dd] rounded-3xl p-8 sm:p-12 border border-stone-200/60">
+        <div className="bg-[#f4e6dd] dark:bg-card rounded-3xl p-8 sm:p-12 border border-border">
           <div className="max-w-2xl mb-8">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#1f6e58]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#1f6e58] dark:text-sage-400">
               Simple, Frictionless Process
             </p>
-            <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#2f2f2f]">
+            <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-foreground">
               Start your guidance journey in 3 steps
             </h2>
           </div>
@@ -242,13 +242,13 @@ export const Home = () => {
             ].map((item) => (
               <div
                 key={item.step}
-                className="bg-white rounded-2xl p-6 border border-stone-200/70 shadow-xs"
+                className="bg-card rounded-2xl p-6 border border-border shadow-xs"
               >
-                <span className="inline-block text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#f1f7f5] text-[#1f6e58] mb-3">
+                <span className="inline-block text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#f1f7f5] dark:bg-sage-800/40 text-[#1f6e58] dark:text-sage-200 mb-3">
                   Step {item.step}
                 </span>
-                <h3 className="text-base font-bold text-[#2f2f2f]">{item.title}</h3>
-                <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <h3 className="text-base font-bold text-foreground">{item.title}</h3>
+                <p className="mt-2 text-xs sm:text-sm text-muted leading-relaxed">
                   {item.desc}
                 </p>
               </div>
